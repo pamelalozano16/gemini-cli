@@ -36,8 +36,8 @@ const _PrepareLabel: React.FC<PrepareLabelProps> = ({
     const display = isExpanded
       ? label
       : label.length > MAX_WIDTH
-        ? label.slice(0, MAX_WIDTH) + '...'
-        : label;
+      ? label.slice(0, MAX_WIDTH) + '...'
+      : label;
     return (
       <Text wrap="wrap" color={textColor}>
         {display}

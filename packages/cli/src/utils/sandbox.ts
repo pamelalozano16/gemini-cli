@@ -177,8 +177,10 @@ function entrypoint(workdir: string, cliArgs: string[]): string[] {
         ? 'npm run debug --'
         : 'npm rebuild && npm run start --'
       : process.env['DEBUG']
-        ? `node --inspect-brk=0.0.0.0:${process.env['DEBUG_PORT'] || '9229'} $(which gemini)`
-        : 'gemini';
+      ? `node --inspect-brk=0.0.0.0:${
+          process.env['DEBUG_PORT'] || '9229'
+        } $(which gemini)`
+      : 'gemini';
 
   const args = [...shellCmds, cliCmd, ...quotedCliArgs];
   return ['bash', '-c', args.join(' ')];
@@ -237,7 +239,9 @@ export async function start_sandbox(
         '-D',
         `HOME_DIR=${fs.realpathSync(os.homedir())}`,
         '-D',
-        `CACHE_DIR=${fs.realpathSync(execSync(`getconf DARWIN_USER_CACHE_DIR`).toString().trim())}`,
+        `CACHE_DIR=${fs.realpathSync(
+          execSync(`getconf DARWIN_USER_CACHE_DIR`).toString().trim(),
+        )}`,
       ];
 
       // Add included directories from the workspace context
@@ -388,7 +392,9 @@ export async function start_sandbox(
         );
         if (isCustomProjectSandbox) {
           console.error(`using ${projectSandboxDockerfile} for sandbox`);
-          buildArgs += `-f ${path.resolve(projectSandboxDockerfile)} -i ${image}`;
+          buildArgs += `-f ${path.resolve(
+            projectSandboxDockerfile,
+          )} -i ${image}`;
         }
         execSync(
           `cd ${gcRoot} && node scripts/build_sandbox.js -s ${buildArgs}`,
@@ -777,7 +783,9 @@ export async function start_sandbox(
 
     if (proxyCommand) {
       // run proxyCommand in its own container
-      const proxyContainerCommand = `${config.command} run --rm --init ${userFlag} --name ${SANDBOX_PROXY_NAME} --network ${SANDBOX_PROXY_NAME} -p 8877:8877 -v ${process.cwd()}:${workdir} --workdir ${workdir} ${image} ${proxyCommand}`;
+      const proxyContainerCommand = `${
+        config.command
+      } run --rm --init ${userFlag} --name ${SANDBOX_PROXY_NAME} --network ${SANDBOX_PROXY_NAME} -p 8877:8877 -v ${process.cwd()}:${workdir} --workdir ${workdir} ${image} ${proxyCommand}`;
       proxyProcess = spawn(proxyContainerCommand, {
         stdio: ['ignore', 'pipe', 'pipe'],
         shell: true,

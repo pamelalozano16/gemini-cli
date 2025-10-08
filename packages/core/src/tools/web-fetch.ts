@@ -68,10 +68,7 @@ class WebFetchToolInvocation extends BaseToolInvocation<
   WebFetchToolParams,
   ToolResult
 > {
-  constructor(
-    private readonly config: Config,
-    params: WebFetchToolParams,
-  ) {
+  constructor(private readonly config: Config, params: WebFetchToolParams) {
     super(params);
   }
 

@@ -18,10 +18,7 @@ const FIVE_MINUTES_IN_SECONDS = 5 * 60;
  * A non-retryable error indicating a hard quota limit has been reached (e.g., daily limit).
  */
 export class TerminalQuotaError extends Error {
-  constructor(
-    message: string,
-    override readonly cause: GoogleApiError,
-  ) {
+  constructor(message: string, override readonly cause: GoogleApiError) {
     super(message);
     this.name = 'TerminalQuotaError';
   }

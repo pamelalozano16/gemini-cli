@@ -444,7 +444,9 @@ export class IdeClient {
 
       if (this.availableTools.length > 0) {
         logger.debug(
-          `Discovered ${this.availableTools.length} tools from IDE: ${this.availableTools.join(', ')}`,
+          `Discovered ${
+            this.availableTools.length
+          } tools from IDE: ${this.availableTools.join(', ')}`,
         );
       } else {
         logger.debug(

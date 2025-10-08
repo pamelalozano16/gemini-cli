@@ -102,10 +102,7 @@ interface CalculatedEdit {
 }
 
 class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
-  constructor(
-    private readonly config: Config,
-    public params: EditToolParams,
-  ) {}
+  constructor(private readonly config: Config, public params: EditToolParams) {}
 
   toolLocations(): ToolLocation[] {
     return [{ path: this.params.file_path }];
@@ -216,7 +213,7 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
           finalNewString,
           isNewFile,
         )
-      : (currentContent ?? '');
+      : currentContent ?? '';
 
     if (!error && fileExists && currentContent === newContent) {
       error = {
@@ -281,7 +278,9 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
 
     const confirmationDetails: ToolEditConfirmationDetails = {
       type: 'edit',
-      title: `Confirm Edit: ${shortenPath(makeRelative(this.params.file_path, this.config.getTargetDir()))}`,
+      title: `Confirm Edit: ${shortenPath(
+        makeRelative(this.params.file_path, this.config.getTargetDir()),
+      )}`,
       fileName,
       filePath: this.params.file_path,
       fileDiff,
@@ -326,7 +325,9 @@ class EditToolInvocation implements ToolInvocation<EditToolParams, ToolResult> {
     if (this.params.old_string === this.params.new_string) {
       return `No file changes to ${shortenPath(relativePath)}`;
     }
-    return `${shortenPath(relativePath)}: ${oldStringSnippet} => ${newStringSnippet}`;
+    return `${shortenPath(
+      relativePath,
+    )}: ${oldStringSnippet} => ${newStringSnippet}`;
   }
 
   /**
@@ -530,7 +531,9 @@ Expectation for required parameters:
     const workspaceContext = this.config.getWorkspaceContext();
     if (!workspaceContext.isPathWithinWorkspace(params.file_path)) {
       const directories = workspaceContext.getDirectories();
-      return `File path must be within one of the workspace directories: ${directories.join(', ')}`;
+      return `File path must be within one of the workspace directories: ${directories.join(
+        ', ',
+      )}`;
     }
 
     return null;

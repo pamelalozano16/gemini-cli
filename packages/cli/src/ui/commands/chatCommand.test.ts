@@ -62,7 +62,7 @@ describe('chatCommand', () => {
           getGeminiClient: () =>
             ({
               getChat: mockGetChat,
-            }) as unknown as GeminiClient,
+            } as unknown as GeminiClient),
           storage: {
             getProjectTempDir: () => '/project/root/.gemini/tmp/mockhash',
           },
@@ -284,7 +284,7 @@ describe('chatCommand', () => {
           (async (_: string): Promise<Stats> =>
             ({
               mtime: new Date(),
-            }) as Stats) as unknown as typeof fsPromises.stat,
+            } as Stats)) as unknown as typeof fsPromises.stat,
         );
 
         const result = await resumeCommand?.completion?.(mockContext, 'a');
@@ -364,7 +364,7 @@ describe('chatCommand', () => {
           (async (_: string): Promise<Stats> =>
             ({
               mtime: new Date(),
-            }) as Stats) as unknown as typeof fsPromises.stat,
+            } as Stats)) as unknown as typeof fsPromises.stat,
         );
 
         const result = await deleteCommand?.completion?.(mockContext, 'a');

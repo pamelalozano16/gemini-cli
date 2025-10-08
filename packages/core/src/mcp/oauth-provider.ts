@@ -210,8 +210,14 @@ export class MCPOAuthProvider {
               <html>
                 <body>
                   <h1>Authentication Failed</h1>
-                  <p>Error: ${(error as string).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
-                  <p>${((url.searchParams.get('error_description') || '') as string).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+                  <p>Error: ${(error as string)
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')}</p>
+                  <p>${(
+                    (url.searchParams.get('error_description') || '') as string
+                  )
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')}</p>
                   <p>You can close this window.</p>
                 </body>
               </html>
@@ -262,13 +268,10 @@ export class MCPOAuthProvider {
       });
 
       // Timeout after 5 minutes
-      setTimeout(
-        () => {
-          server.close();
-          reject(new Error('OAuth callback timeout'));
-        },
-        5 * 60 * 1000,
-      );
+      setTimeout(() => {
+        server.close();
+        reject(new Error('OAuth callback timeout'));
+      }, 5 * 60 * 1000);
     });
   }
 
@@ -397,7 +400,9 @@ export class MCPOAuthProvider {
         const error = errorParams.get('error');
         const errorDescription = errorParams.get('error_description');
         if (error) {
-          errorMessage = `Token exchange failed: ${error} - ${errorDescription || 'No description'}`;
+          errorMessage = `Token exchange failed: ${error} - ${
+            errorDescription || 'No description'
+          }`;
         }
       } catch {
         // Fall back to raw error
@@ -437,7 +442,9 @@ export class MCPOAuthProvider {
         const error = tokenParams.get('error');
         const errorDescription = tokenParams.get('error_description');
         throw new Error(
-          `Token exchange failed: ${error || 'no_access_token'} - ${errorDescription || responseText}`,
+          `Token exchange failed: ${error || 'no_access_token'} - ${
+            errorDescription || responseText
+          }`,
         );
       }
 
@@ -519,7 +526,9 @@ export class MCPOAuthProvider {
         const error = errorParams.get('error');
         const errorDescription = errorParams.get('error_description');
         if (error) {
-          errorMessage = `Token refresh failed: ${error} - ${errorDescription || 'No description'}`;
+          errorMessage = `Token refresh failed: ${error} - ${
+            errorDescription || 'No description'
+          }`;
         }
       } catch {
         // Fall back to raw error
@@ -559,7 +568,9 @@ export class MCPOAuthProvider {
         const error = tokenParams.get('error');
         const errorDescription = tokenParams.get('error_description');
         throw new Error(
-          `Token refresh failed: ${error || 'unknown_error'} - ${errorDescription || responseText}`,
+          `Token refresh failed: ${error || 'unknown_error'} - ${
+            errorDescription || responseText
+          }`,
         );
       }
 
@@ -637,14 +648,17 @@ export class MCPOAuthProvider {
         }
       } catch (error) {
         console.debug(
-          `Failed to check endpoint for authentication requirements: ${getErrorMessage(error)}`,
+          `Failed to check endpoint for authentication requirements: ${getErrorMessage(
+            error,
+          )}`,
         );
       }
 
       // If we still don't have OAuth config, try the standard discovery
       if (!config.authorizationUrl) {
-        const discoveredConfig =
-          await this.discoverOAuthFromMCPServer(mcpServerUrl);
+        const discoveredConfig = await this.discoverOAuthFromMCPServer(
+          mcpServerUrl,
+        );
         if (discoveredConfig) {
           // Merge discovered config with existing config, preserving clientId and clientSecret
           config = {
@@ -839,7 +853,9 @@ ${authUrl}
 
     const { token } = credentials;
     console.debug(
-      `Found token for server: ${serverName}, expired: ${this.tokenStorage.isTokenExpired(token)}`,
+      `Found token for server: ${serverName}, expired: ${this.tokenStorage.isTokenExpired(
+        token,
+      )}`,
     );
 
     // Check if token is expired

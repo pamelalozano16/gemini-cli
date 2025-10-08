@@ -145,7 +145,7 @@ export const ideCommand = async (): Promise<SlashCommand> => {
           type: 'message',
           messageType: 'error',
           content: `IDE integration is not supported in your current environment. To use this feature, run Gemini CLI in one of these supported IDEs: VS Code or VS Code forks.`,
-        }) as const,
+        } as const),
     };
   }
 
@@ -161,8 +161,9 @@ export const ideCommand = async (): Promise<SlashCommand> => {
     description: 'check status of IDE integration',
     kind: CommandKind.BUILT_IN,
     action: async (): Promise<SlashCommandActionReturn> => {
-      const { messageType, content } =
-        await getIdeStatusMessageWithFiles(ideClient);
+      const { messageType, content } = await getIdeStatusMessageWithFiles(
+        ideClient,
+      );
       return {
         type: 'message',
         messageType,

@@ -79,10 +79,7 @@ class GrepToolInvocation extends BaseToolInvocation<
   RipGrepToolParams,
   ToolResult
 > {
-  constructor(
-    private readonly config: Config,
-    params: RipGrepToolParams,
-  ) {
+  constructor(private readonly config: Config, params: RipGrepToolParams) {
     super(params);
   }
 
@@ -105,7 +102,9 @@ class GrepToolInvocation extends BaseToolInvocation<
     if (!workspaceContext.isPathWithinWorkspace(targetPath)) {
       const directories = workspaceContext.getDirectories();
       throw new Error(
-        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(', ')}`,
+        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(
+          ', ',
+        )}`,
       );
     }
 
@@ -185,29 +184,34 @@ class GrepToolInvocation extends BaseToolInvocation<
       }
 
       if (allMatches.length === 0) {
-        const noMatchMsg = `No matches found for pattern "${this.params.pattern}" ${searchLocationDescription}${this.params.include ? ` (filter: "${this.params.include}")` : ''}.`;
+        const noMatchMsg = `No matches found for pattern "${
+          this.params.pattern
+        }" ${searchLocationDescription}${
+          this.params.include ? ` (filter: "${this.params.include}")` : ''
+        }.`;
         return { llmContent: noMatchMsg, returnDisplay: `No matches found` };
       }
 
       const wasTruncated = allMatches.length >= totalMaxMatches;
 
-      const matchesByFile = allMatches.reduce(
-        (acc, match) => {
-          const fileKey = match.filePath;
-          if (!acc[fileKey]) {
-            acc[fileKey] = [];
-          }
-          acc[fileKey].push(match);
-          acc[fileKey].sort((a, b) => a.lineNumber - b.lineNumber);
-          return acc;
-        },
-        {} as Record<string, GrepMatch[]>,
-      );
+      const matchesByFile = allMatches.reduce((acc, match) => {
+        const fileKey = match.filePath;
+        if (!acc[fileKey]) {
+          acc[fileKey] = [];
+        }
+        acc[fileKey].push(match);
+        acc[fileKey].sort((a, b) => a.lineNumber - b.lineNumber);
+        return acc;
+      }, {} as Record<string, GrepMatch[]>);
 
       const matchCount = allMatches.length;
       const matchTerm = matchCount === 1 ? 'match' : 'matches';
 
-      let llmContent = `Found ${matchCount} ${matchTerm} for pattern "${this.params.pattern}" ${searchLocationDescription}${this.params.include ? ` (filter: "${this.params.include}")` : ''}`;
+      let llmContent = `Found ${matchCount} ${matchTerm} for pattern "${
+        this.params.pattern
+      }" ${searchLocationDescription}${
+        this.params.include ? ` (filter: "${this.params.include}")` : ''
+      }`;
 
       if (wasTruncated) {
         llmContent += ` (results limited to ${totalMaxMatches} matches for performance)`;
@@ -470,7 +474,9 @@ export class RipGrepTool extends BaseDeclarativeTool<
     if (!workspaceContext.isPathWithinWorkspace(targetPath)) {
       const directories = workspaceContext.getDirectories();
       throw new Error(
-        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(', ')}`,
+        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(
+          ', ',
+        )}`,
       );
     }
 

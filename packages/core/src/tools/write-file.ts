@@ -140,10 +140,7 @@ class WriteFileToolInvocation extends BaseToolInvocation<
   WriteFileToolParams,
   ToolResult
 > {
-  constructor(
-    private readonly config: Config,
-    params: WriteFileToolParams,
-  ) {
+  constructor(private readonly config: Config, params: WriteFileToolParams) {
     super(params);
   }
 

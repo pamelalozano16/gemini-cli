@@ -357,8 +357,12 @@ describe('commandUtils', () => {
           return child as unknown as ReturnType<typeof spawn>;
         });
 
-        const xclipErrorMsg = `'xclip' exited with code ${exitCode}${errorMsg ? `: ${errorMsg}` : ''}`;
-        const xselErrorMsg = `'xsel' exited with code ${exitCode}${errorMsg ? `: ${errorMsg}` : ''}`;
+        const xclipErrorMsg = `'xclip' exited with code ${exitCode}${
+          errorMsg ? `: ${errorMsg}` : ''
+        }`;
+        const xselErrorMsg = `'xsel' exited with code ${exitCode}${
+          errorMsg ? `: ${errorMsg}` : ''
+        }`;
 
         await expect(copyToClipboard(testText)).rejects.toThrow(
           `All copy commands failed. "${xclipErrorMsg}", "${xselErrorMsg}". `,

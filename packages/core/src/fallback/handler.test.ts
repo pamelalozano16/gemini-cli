@@ -41,7 +41,7 @@ const createMockConfig = (overrides: Partial<Config> = {}): Config =>
     setFallbackMode: vi.fn(),
     fallbackHandler: undefined,
     ...overrides,
-  }) as unknown as Config;
+  } as unknown as Config);
 
 describe('handleFallback', () => {
   let mockConfig: Config;

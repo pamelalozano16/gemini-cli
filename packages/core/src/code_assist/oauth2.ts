@@ -352,7 +352,9 @@ async function authWithWeb(client: OAuth2Client): Promise<OauthWebLogin> {
             res.end();
             reject(
               new FatalAuthenticationError(
-                `Failed to exchange authorization code for tokens: ${getErrorMessage(error)}`,
+                `Failed to exchange authorization code for tokens: ${getErrorMessage(
+                  error,
+                )}`,
               ),
             );
           }
@@ -370,7 +372,9 @@ async function authWithWeb(client: OAuth2Client): Promise<OauthWebLogin> {
         } else {
           reject(
             new FatalAuthenticationError(
-              `Unexpected error during OAuth authentication: ${getErrorMessage(e)}`,
+              `Unexpected error during OAuth authentication: ${getErrorMessage(
+                e,
+              )}`,
             ),
           );
         }

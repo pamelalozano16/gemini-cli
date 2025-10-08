@@ -26,7 +26,7 @@ describe('compressCommand', () => {
           getGeminiClient: () =>
             ({
               tryCompressChat: mockTryCompressChat,
-            }) as unknown as GeminiClient,
+            } as unknown as GeminiClient),
         },
       },
     });

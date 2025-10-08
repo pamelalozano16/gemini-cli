@@ -346,7 +346,9 @@ export async function processSingleFileContent(
       return {
         llmContent: 'File size exceeds the 20MB limit.',
         returnDisplay: 'File size exceeds the 20MB limit.',
-        error: `File size exceeds the 20MB limit: ${filePath} (${fileSizeInMB.toFixed(2)}MB)`,
+        error: `File size exceeds the 20MB limit: ${filePath} (${fileSizeInMB.toFixed(
+          2,
+        )}MB)`,
         errorType: ToolErrorType.FILE_TOO_LARGE,
       };
     }

@@ -53,7 +53,10 @@ async function main() {
   const nextVersion = releaseInfo.nextVersion;
 
   const releaseBranch = `release/${latestTag}-pr-${pullRequestNumber}`;
-  const hotfixBranch = `hotfix/${latestTag}/${nextVersion}/${channel}/cherry-pick-${commit.substring(0, 7)}/pr-${pullRequestNumber}`;
+  const hotfixBranch = `hotfix/${latestTag}/${nextVersion}/${channel}/cherry-pick-${commit.substring(
+    0,
+    7,
+  )}/pr-${pullRequestNumber}`;
 
   // Create the release branch from the tag if it doesn't exist.
   if (!branchExists(releaseBranch)) {
@@ -191,11 +194,19 @@ async function main() {
   console.log(
     `Creating pull request from ${hotfixBranch} to ${releaseBranch}...`,
   );
-  let prTitle = `fix(patch): cherry-pick ${commit.substring(0, 7)} to ${releaseBranch} to patch version ${releaseInfo.currentTag} and create version ${releaseInfo.nextVersion}`;
+  let prTitle = `fix(patch): cherry-pick ${commit.substring(
+    0,
+    7,
+  )} to ${releaseBranch} to patch version ${
+    releaseInfo.currentTag
+  } and create version ${releaseInfo.nextVersion}`;
   let prBody = `This PR automatically cherry-picks commit ${commit} to patch version ${releaseInfo.currentTag} in the ${channel} release to create version ${releaseInfo.nextVersion}.`;
 
   if (hasConflicts) {
-    prTitle = `fix(patch): cherry-pick ${commit.substring(0, 7)} to ${releaseBranch} [CONFLICTS]`;
+    prTitle = `fix(patch): cherry-pick ${commit.substring(
+      0,
+      7,
+    )} to ${releaseBranch} [CONFLICTS]`;
     prBody += `
 
 ## ⚠️ Merge Conflicts Detected

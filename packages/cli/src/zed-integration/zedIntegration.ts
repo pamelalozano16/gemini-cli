@@ -411,8 +411,9 @@ class Session {
     try {
       const invocation = tool.build(args);
 
-      const confirmationDetails =
-        await invocation.shouldConfirmExecute(abortSignal);
+      const confirmationDetails = await invocation.shouldConfirmExecute(
+        abortSignal,
+      );
 
       if (confirmationDetails) {
         const content: acp.ToolCallContent[] = [];
@@ -663,7 +664,9 @@ class Session {
               }
             } catch (globError) {
               console.error(
-                `Error during glob search for ${pathName}: ${getErrorMessage(globError)}`,
+                `Error during glob search for ${pathName}: ${getErrorMessage(
+                  globError,
+                )}`,
               );
             }
           } else {
@@ -734,7 +737,9 @@ class Session {
     if (ignoredPaths.length > 0) {
       const ignoreType = respectGitIgnore ? 'git-ignored' : 'custom-ignored';
       this.debug(
-        `Ignored ${ignoredPaths.length} ${ignoreType} files: ${ignoredPaths.join(', ')}`,
+        `Ignored ${
+          ignoredPaths.length
+        } ${ignoreType} files: ${ignoredPaths.join(', ')}`,
       );
     }
 
@@ -819,7 +824,9 @@ class Session {
               type: 'content',
               content: {
                 type: 'text',
-                text: `Error reading files (${contentLabelsForDisplay.join(', ')}): ${getErrorMessage(error)}`,
+                text: `Error reading files (${contentLabelsForDisplay.join(
+                  ', ',
+                )}): ${getErrorMessage(error)}`,
               },
             },
           ],

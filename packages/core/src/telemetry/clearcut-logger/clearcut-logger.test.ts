@@ -54,7 +54,9 @@ expect.extend({
     return {
       pass,
       message: () =>
-        `event name ${event.event_name} does${isNot ? ' not ' : ''} match ${name}}`,
+        `event name ${event.event_name} does${
+          isNot ? ' not ' : ''
+        } match ${name}}`,
     };
   },
 
@@ -86,7 +88,9 @@ expect.extend({
     return {
       pass,
       message: () =>
-        `event ${received} ${isNot ? 'has' : 'does not have'} the metadata key ${key}`,
+        `event ${received} ${
+          isNot ? 'has' : 'does not have'
+        } the metadata key ${key}`,
     };
   },
 });

@@ -36,7 +36,9 @@ export class GitService {
       await this.setupShadowGitRepository();
     } catch (error) {
       throw new Error(
-        `Failed to initialize checkpointing: ${error instanceof Error ? error.message : 'Unknown error'}. Please check that Git is working properly or disable checkpointing.`,
+        `Failed to initialize checkpointing: ${
+          error instanceof Error ? error.message : 'Unknown error'
+        }. Please check that Git is working properly or disable checkpointing.`,
       );
     }
   }
@@ -116,7 +118,9 @@ export class GitService {
       return commitResult.commit;
     } catch (error) {
       throw new Error(
-        `Failed to create checkpoint snapshot: ${error instanceof Error ? error.message : 'Unknown error'}. Checkpointing may not be working properly.`,
+        `Failed to create checkpoint snapshot: ${
+          error instanceof Error ? error.message : 'Unknown error'
+        }. Checkpointing may not be working properly.`,
       );
     }
   }

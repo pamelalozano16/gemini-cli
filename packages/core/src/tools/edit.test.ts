@@ -101,7 +101,7 @@ describe('EditTool', () => {
       setUserMemory: vi.fn(),
       getGeminiMdFileCount: () => 0,
       setGeminiMdFileCount: vi.fn(),
-      getToolRegistry: () => ({}) as any, // Minimal mock for ToolRegistry
+      getToolRegistry: () => ({} as any), // Minimal mock for ToolRegistry
     } as unknown as Config;
 
     // Reset mocks before each test

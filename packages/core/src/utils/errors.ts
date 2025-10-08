@@ -26,10 +26,7 @@ export function getErrorMessage(error: unknown): string {
 }
 
 export class FatalError extends Error {
-  constructor(
-    message: string,
-    readonly exitCode: number,
-  ) {
+  constructor(message: string, readonly exitCode: number) {
     super(message);
   }
 }

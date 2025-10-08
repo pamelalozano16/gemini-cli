@@ -662,7 +662,9 @@ My setup is complete. I will provide my first command in the next turn.
         'generateContent-api',
       );
       throw new Error(
-        `Failed to generate content with model ${currentAttemptModel}: ${getErrorMessage(error)}`,
+        `Failed to generate content with model ${currentAttemptModel}: ${getErrorMessage(
+          error,
+        )}`,
       );
     }
   }

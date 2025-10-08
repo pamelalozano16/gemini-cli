@@ -81,7 +81,7 @@ const mockConfig = {
 const createMockResponse = (text: string): GenerateContentResponse =>
   ({
     candidates: [{ content: { role: 'model', parts: [{ text }] }, index: 0 }],
-  }) as GenerateContentResponse;
+  } as GenerateContentResponse);
 
 describe('BaseLlmClient', () => {
   let client: BaseLlmClient;

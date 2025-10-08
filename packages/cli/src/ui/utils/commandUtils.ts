@@ -59,7 +59,9 @@ export const copyToClipboard = async (text: string): Promise<void> => {
         const errorMsg = stderr.trim();
         reject(
           new Error(
-            `'${cmd}' exited with code ${code}${errorMsg ? `: ${errorMsg}` : ''}`,
+            `'${cmd}' exited with code ${code}${
+              errorMsg ? `: ${errorMsg}` : ''
+            }`,
           ),
         );
       });

@@ -2317,7 +2317,11 @@ describe('loadCliConfig with includeDirectories', () => {
       'node',
       'script.js',
       '--include-directories',
-      `${path.resolve(path.sep, 'cli', 'path1')},${path.join(mockCwd, 'cli', 'path2')}`,
+      `${path.resolve(path.sep, 'cli', 'path1')},${path.join(
+        mockCwd,
+        'cli',
+        'path2',
+      )}`,
     ];
     const argv = await parseArguments({} as Settings);
     const settings: Settings = {

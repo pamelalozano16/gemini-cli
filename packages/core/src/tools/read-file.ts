@@ -44,10 +44,7 @@ class ReadFileToolInvocation extends BaseToolInvocation<
   ReadFileToolParams,
   ToolResult
 > {
-  constructor(
-    private config: Config,
-    params: ReadFileToolParams,
-  ) {
+  constructor(private config: Config, params: ReadFileToolParams) {
     super(params);
   }
 
@@ -189,7 +186,9 @@ export class ReadFileTool extends BaseDeclarativeTool<
 
     if (!workspaceContext.isPathWithinWorkspace(filePath) && !isWithinTempDir) {
       const directories = workspaceContext.getDirectories();
-      return `File path must be within one of the workspace directories: ${directories.join(', ')} or within the project temp directory: ${projectTempDir}`;
+      return `File path must be within one of the workspace directories: ${directories.join(
+        ', ',
+      )} or within the project temp directory: ${projectTempDir}`;
     }
     if (params.offset !== undefined && params.offset < 0) {
       return 'Offset must be a non-negative number';

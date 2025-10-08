@@ -288,7 +288,9 @@ export async function ensureBinary(
 
     if (!foundBinaryPath) {
       throw new Error(
-        `Could not find binary "${nameToFind}" in extracted archive at ${tmpDir}. Contents: ${fs.readdirSync(tmpDir).join(', ')}`,
+        `Could not find binary "${nameToFind}" in extracted archive at ${tmpDir}. Contents: ${fs
+          .readdirSync(tmpDir)
+          .join(', ')}`,
       );
     }
 

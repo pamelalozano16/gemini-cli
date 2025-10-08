@@ -71,7 +71,9 @@ export async function cloneFromGit(
     await git.checkout('FETCH_HEAD');
   } catch (error) {
     throw new Error(
-      `Failed to clone Git repository from ${installMetadata.source} ${getErrorMessage(error)}`,
+      `Failed to clone Git repository from ${
+        installMetadata.source
+      } ${getErrorMessage(error)}`,
       {
         cause: error,
       },
@@ -203,7 +205,9 @@ export async function checkForExtensionUpdate(
     }
   } catch (error) {
     console.error(
-      `Failed to check for updates for extension "${installMetadata.source}": ${getErrorMessage(error)}`,
+      `Failed to check for updates for extension "${
+        installMetadata.source
+      }": ${getErrorMessage(error)}`,
     );
     return ExtensionUpdateState.ERROR;
   }
@@ -296,7 +300,9 @@ export async function downloadFromGitHubRelease(
     };
   } catch (error) {
     throw new Error(
-      `Failed to download release from ${installMetadata.source}: ${getErrorMessage(error)}`,
+      `Failed to download release from ${
+        installMetadata.source
+      }: ${getErrorMessage(error)}`,
     );
   }
 }

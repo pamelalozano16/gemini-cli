@@ -236,7 +236,9 @@ function formatStructure(
   // Ignored root nodes ARE printed with a connector.
   if (!isProcessingRootNode || node.isIgnored) {
     builder.push(
-      `${currentIndent}${connector}${node.name}${path.sep}${node.isIgnored ? TRUNCATION_INDICATOR : ''}`,
+      `${currentIndent}${connector}${node.name}${path.sep}${
+        node.isIgnored ? TRUNCATION_INDICATOR : ''
+      }`,
     );
   }
 
@@ -340,9 +342,13 @@ export async function getFolderStructure(
       summary += ` Folders or files indicated with ${TRUNCATION_INDICATOR} contain more items not shown, were ignored, or the display limit (${mergedOptions.maxItems} items) was reached.`;
     }
 
-    return `${summary}\n\n${resolvedPath}${path.sep}\n${structureLines.join('\n')}`;
+    return `${summary}\n\n${resolvedPath}${path.sep}\n${structureLines.join(
+      '\n',
+    )}`;
   } catch (error: unknown) {
     console.error(`Error getting folder structure for ${resolvedPath}:`, error);
-    return `Error processing directory "${resolvedPath}": ${getErrorMessage(error)}`;
+    return `Error processing directory "${resolvedPath}": ${getErrorMessage(
+      error,
+    )}`;
   }
 }

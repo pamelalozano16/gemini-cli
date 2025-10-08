@@ -98,7 +98,9 @@ export function handleToolError(
   errorCode?: string | number,
   resultDisplay?: string,
 ): void {
-  const errorMessage = `Error executing tool ${toolName}: ${resultDisplay || toolError.message}`;
+  const errorMessage = `Error executing tool ${toolName}: ${
+    resultDisplay || toolError.message
+  }`;
   const toolExecutionError = new FatalToolExecutionError(errorMessage);
 
   if (config.getOutputFormat() === OutputFormat.JSON) {

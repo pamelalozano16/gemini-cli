@@ -25,15 +25,14 @@ vi.mock('fs', () => ({
 }));
 
 vi.mock('../core/client.js', () => ({
-  GeminiClient: vi.fn().mockImplementation(function (
-    this: any,
-    _config: Config,
-  ) {
-    this.startChat = (...params: any[]) => mockStartChat(...params);
-    this.sendMessageStream = (...params: any[]) =>
-      mockSendMessageStream(...params);
-    return this;
-  }),
+  GeminiClient: vi
+    .fn()
+    .mockImplementation(function (this: any, _config: Config) {
+      this.startChat = (...params: any[]) => mockStartChat(...params);
+      this.sendMessageStream = (...params: any[]) =>
+        mockSendMessageStream(...params);
+      return this;
+    }),
 }));
 // END MOCKS
 

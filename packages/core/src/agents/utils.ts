@@ -31,8 +31,9 @@ export function templateString(template: string, inputs: AgentInputs): string {
   if (missingKeys.length > 0) {
     // Enhanced error message showing both missing and available keys
     throw new Error(
-      `Template validation failed: Missing required input parameters: ${missingKeys.join(', ')}. ` +
-        `Available inputs: ${Object.keys(inputs).join(', ')}`,
+      `Template validation failed: Missing required input parameters: ${missingKeys.join(
+        ', ',
+      )}. ` + `Available inputs: ${Object.keys(inputs).join(', ')}`,
     );
   }
 

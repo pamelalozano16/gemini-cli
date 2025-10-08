@@ -47,7 +47,7 @@ describe('setupUser for existing user', () => {
         ({
           loadCodeAssist: mockLoad,
           onboardUser: mockOnboardUser,
-        }) as unknown as CodeAssistServer,
+        } as unknown as CodeAssistServer),
     );
   });
 
@@ -123,7 +123,7 @@ describe('setupUser for new user', () => {
         ({
           loadCodeAssist: mockLoad,
           onboardUser: mockOnboardUser,
-        }) as unknown as CodeAssistServer,
+        } as unknown as CodeAssistServer),
     );
   });
 

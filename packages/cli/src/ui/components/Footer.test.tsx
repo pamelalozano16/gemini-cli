@@ -20,8 +20,9 @@ vi.mock('../hooks/useTerminalSize.js');
 const useTerminalSizeMock = vi.mocked(useTerminalSize.useTerminalSize);
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const original = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
   return {
     ...original,
     shortenPath: (p: string, len: number) => {
@@ -54,7 +55,7 @@ const createMockUIState = (overrides: Partial<UIState> = {}): UIState =>
     },
     branchName: defaultProps.branchName,
     ...overrides,
-  }) as UIState;
+  } as UIState);
 
 const createDefaultSettings = (
   options: {
@@ -75,7 +76,7 @@ const createDefaultSettings = (
         },
       },
     },
-  }) as never;
+  } as never);
 
 const renderWithWidth = (
   width: number,

@@ -107,8 +107,8 @@ export async function flatMapTextParts(
   const partArray = Array.isArray(parts)
     ? parts
     : typeof parts === 'string'
-      ? [{ text: parts }]
-      : [parts];
+    ? [{ text: parts }]
+    : [parts];
 
   for (const part of partArray) {
     let textToProcess: string | undefined;

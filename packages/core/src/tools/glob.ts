@@ -85,10 +85,7 @@ class GlobToolInvocation extends BaseToolInvocation<
   GlobToolParams,
   ToolResult
 > {
-  constructor(
-    private config: Config,
-    params: GlobToolParams,
-  ) {
+  constructor(private config: Config, params: GlobToolParams) {
     super(params);
   }
 
@@ -316,7 +313,9 @@ export class GlobTool extends BaseDeclarativeTool<GlobToolParams, ToolResult> {
     const workspaceContext = this.config.getWorkspaceContext();
     if (!workspaceContext.isPathWithinWorkspace(searchDirAbsolute)) {
       const directories = workspaceContext.getDirectories();
-      return `Search path ("${searchDirAbsolute}") resolves outside the allowed workspace directories: ${directories.join(', ')}`;
+      return `Search path ("${searchDirAbsolute}") resolves outside the allowed workspace directories: ${directories.join(
+        ', ',
+      )}`;
     }
 
     const targetDir = searchDirAbsolute || this.config.getTargetDir();

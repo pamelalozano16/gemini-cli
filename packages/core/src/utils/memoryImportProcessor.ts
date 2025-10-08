@@ -294,7 +294,9 @@ export async function processImports(
         } catch (error) {
           if (debugMode) {
             logger.warn(
-              `Failed to import ${fullPath}: ${hasMessage(error) ? error.message : 'Unknown error'}`,
+              `Failed to import ${fullPath}: ${
+                hasMessage(error) ? error.message : 'Unknown error'
+              }`,
             );
           }
           // Continue with other imports even if one fails
@@ -312,7 +314,9 @@ export async function processImports(
     const flatContent = flatFiles
       .map(
         (f) =>
-          `--- File: ${f.path} ---\n${f.content.trim()}\n--- End of File: ${f.path} ---`,
+          `--- File: ${f.path} ---\n${f.content.trim()}\n--- End of File: ${
+            f.path
+          } ---`,
       )
       .join('\n\n');
 

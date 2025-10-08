@@ -36,10 +36,7 @@ vi.mock('./prompt-processors/shellProcessor.js', () => ({
     process: mockShellProcess,
   })),
   ConfirmationRequiredError: class extends Error {
-    constructor(
-      message: string,
-      public commandsToConfirm: string[],
-    ) {
+    constructor(message: string, public commandsToConfirm: string[]) {
       super(message);
       this.name = 'ConfirmationRequiredError';
     }
@@ -47,10 +44,9 @@ vi.mock('./prompt-processors/shellProcessor.js', () => ({
 }));
 
 vi.mock('./prompt-processors/argumentProcessor.js', async (importOriginal) => {
-  const original =
-    await importOriginal<
-      typeof import('./prompt-processors/argumentProcessor.js')
-    >();
+  const original = await importOriginal<
+    typeof import('./prompt-processors/argumentProcessor.js')
+  >();
   return {
     DefaultArgumentProcessor: vi
       .fn()
@@ -58,8 +54,9 @@ vi.mock('./prompt-processors/argumentProcessor.js', async (importOriginal) => {
   };
 });
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const original = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
   return {
     ...original,
     Storage: original.Storage,
@@ -1061,7 +1058,7 @@ describe('FileCommandLoader', () => {
         () =>
           ({
             process: defaultProcessMock,
-          }) as unknown as DefaultArgumentProcessor,
+          } as unknown as DefaultArgumentProcessor),
       );
 
       const loader = new FileCommandLoader(null as unknown as Config);
@@ -1157,7 +1154,7 @@ describe('FileCommandLoader', () => {
         () =>
           ({
             process: (p: PromptPipelineContent) => Promise.resolve(p),
-          }) as unknown as DefaultArgumentProcessor,
+          } as unknown as DefaultArgumentProcessor),
       );
 
       const loader = new FileCommandLoader(null as unknown as Config);

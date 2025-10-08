@@ -18,7 +18,11 @@ const logger = winston.createLogger({
       const { level, timestamp, message, ...rest } = info;
       return (
         `[${level.toUpperCase()}] ${timestamp} -- ${message}` +
-        `${Object.keys(rest).length > 0 ? `\n${JSON.stringify(rest, null, 2)}` : ''}`
+        `${
+          Object.keys(rest).length > 0
+            ? `\n${JSON.stringify(rest, null, 2)}`
+            : ''
+        }`
       ); // Only print ...rest if present
     }),
   ),

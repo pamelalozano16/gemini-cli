@@ -125,7 +125,7 @@ const createMockUIState = (overrides: Partial<UIState> = {}): UIState =>
     nightly: false,
     isTrustedFolder: true,
     ...overrides,
-  }) as UIState;
+  } as UIState);
 
 const createMockUIActions = (): UIActions =>
   ({
@@ -135,7 +135,7 @@ const createMockUIActions = (): UIActions =>
     onEscapePromptChange: vi.fn(),
     vimHandleInput: vi.fn(),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  }) as any;
+  } as any);
 
 const createMockConfig = (overrides = {}) => ({
   getModel: vi.fn(() => 'gemini-1.5-pro'),

@@ -219,8 +219,8 @@ export async function handleAtCommand({
         reason === 'both'
           ? 'ignored by both git and gemini'
           : reason === 'git'
-            ? 'git-ignored'
-            : 'gemini-ignored';
+          ? 'git-ignored'
+          : 'gemini-ignored';
       onDebugMessage(`Path ${pathName} is ${reasonText} and will be skipped.`);
       continue;
     }
@@ -281,7 +281,9 @@ export async function handleAtCommand({
               }
             } catch (globError) {
               console.error(
-                `Error during glob search for ${pathName}: ${getErrorMessage(globError)}`,
+                `Error during glob search for ${pathName}: ${getErrorMessage(
+                  globError,
+                )}`,
               );
               onDebugMessage(
                 `Error during glob search for ${pathName}. Path ${pathName} will be skipped.`,
@@ -465,7 +467,9 @@ export async function handleAtCommand({
         invocation?.getDescription() ??
         'Error attempting to execute tool to read files',
       status: ToolCallStatus.Error,
-      resultDisplay: `Error reading files (${contentLabelsForDisplay.join(', ')}): ${getErrorMessage(error)}`,
+      resultDisplay: `Error reading files (${contentLabelsForDisplay.join(
+        ', ',
+      )}): ${getErrorMessage(error)}`,
       confirmationDetails: undefined,
     };
     addItem(

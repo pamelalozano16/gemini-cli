@@ -49,7 +49,9 @@ export const useEditorSettings = (
         addItem(
           {
             type: MessageType.INFO,
-            text: `Editor preference ${editorType ? `set to "${editorType}"` : 'cleared'} in ${scope} settings.`,
+            text: `Editor preference ${
+              editorType ? `set to "${editorType}"` : 'cleared'
+            } in ${scope} settings.`,
           },
           Date.now(),
         );

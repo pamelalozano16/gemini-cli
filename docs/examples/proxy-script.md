@@ -75,7 +75,9 @@ server.listen(PROXY_PORT, () => {
   const address = server.address();
   console.log(`[PROXY] Proxy listening on ${address.address}:${address.port}`);
   console.log(
-    `[PROXY] Allowing HTTPS connections to domains: ${ALLOWED_DOMAINS.join(', ')}`,
+    `[PROXY] Allowing HTTPS connections to domains: ${ALLOWED_DOMAINS.join(
+      ', ',
+    )}`,
   );
 });
 ```

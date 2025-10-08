@@ -110,10 +110,7 @@ class ReadManyFilesToolInvocation extends BaseToolInvocation<
   ReadManyFilesParams,
   ToolResult
 > {
-  constructor(
-    private readonly config: Config,
-    params: ReadManyFilesParams,
-  ) {
+  constructor(private readonly config: Config, params: ReadManyFilesParams) {
     super(params);
   }
 
@@ -143,11 +140,9 @@ ${this.config.getTargetDir()}
     let excludeDesc = `Excluding: ${
       finalExclusionPatternsForDescription.length > 0
         ? `patterns like 
-${finalExclusionPatternsForDescription
-  .slice(0, 2)
-  .join(
-    '`, `',
-  )}${finalExclusionPatternsForDescription.length > 2 ? '...`' : '`'}`
+${finalExclusionPatternsForDescription.slice(0, 2).join('`, `')}${
+            finalExclusionPatternsForDescription.length > 2 ? '...`' : '`'
+          }`
         : 'none specified'
     }`;
 
@@ -264,10 +259,14 @@ ${finalExclusionPatternsForDescription
         });
       }
     } catch (error) {
-      const errorMessage = `Error during file search: ${getErrorMessage(error)}`;
+      const errorMessage = `Error during file search: ${getErrorMessage(
+        error,
+      )}`;
       return {
         llmContent: errorMessage,
-        returnDisplay: `## File Search Error\n\nAn error occurred while searching for files:\n\`\`\`\n${getErrorMessage(error)}\n\`\`\``,
+        returnDisplay: `## File Search Error\n\nAn error occurred while searching for files:\n\`\`\`\n${getErrorMessage(
+          error,
+        )}\n\`\`\``,
         error: {
           message: errorMessage,
           type: ToolErrorType.READ_MANY_FILES_SEARCH_ERROR,
@@ -340,7 +339,9 @@ ${finalExclusionPatternsForDescription
             success: false,
             filePath,
             relativePathForDisplay,
-            reason: `Unexpected error: ${error instanceof Error ? error.message : String(error)}`,
+            reason: `Unexpected error: ${
+              error instanceof Error ? error.message : String(error)
+            }`,
           };
         }
       },
@@ -423,7 +424,9 @@ ${finalExclusionPatternsForDescription
         processedFilesRelativePaths
           .slice(0, 10)
           .forEach((p) => (displayMessage += `- \`${p}\`\n`));
-        displayMessage += `- ...and ${processedFilesRelativePaths.length - 10} more.\n`;
+        displayMessage += `- ...and ${
+          processedFilesRelativePaths.length - 10
+        } more.\n`;
       }
     }
 

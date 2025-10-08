@@ -101,10 +101,7 @@ async function findVsCodeCommand(
 class VsCodeInstaller implements IdeInstaller {
   private vsCodeCommand: Promise<string | null>;
 
-  constructor(
-    readonly ideInfo: IdeInfo,
-    readonly platform = process.platform,
-  ) {
+  constructor(readonly ideInfo: IdeInfo, readonly platform = process.platform) {
     this.vsCodeCommand = findVsCodeCommand(platform);
   }
 

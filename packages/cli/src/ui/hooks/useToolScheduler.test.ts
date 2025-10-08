@@ -254,7 +254,7 @@ describe('useReactToolScheduler', () => {
           fileDiff: 'Mock tool requires confirmation',
           type: 'edit',
           title: 'Mock Tool Requires Confirmation',
-        }) as any,
+        } as any),
     );
 
     vi.useFakeTimers();

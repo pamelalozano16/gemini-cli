@@ -17,8 +17,9 @@ vi.mock('open');
 vi.mock('../../utils/version.js');
 vi.mock('../utils/formatters.js');
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const actual = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
   return {
     ...actual,
     IdeClient: {

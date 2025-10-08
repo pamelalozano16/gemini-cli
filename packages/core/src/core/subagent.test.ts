@@ -153,7 +153,7 @@ describe('subagent.ts', () => {
         () =>
           ({
             sendMessageStream: mockSendMessageStream,
-          }) as unknown as GeminiChat,
+          } as unknown as GeminiChat),
       );
     });
 

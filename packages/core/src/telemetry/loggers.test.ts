@@ -549,7 +549,7 @@ describe('loggers', () => {
       getTargetDir: () => 'target-dir',
       getProxy: () => 'http://test.proxy.com:8080',
       getContentGeneratorConfig: () =>
-        ({ model: 'test-model' }) as ContentGeneratorConfig,
+        ({ model: 'test-model' } as ContentGeneratorConfig),
       getModel: () => 'test-model',
       getEmbeddingModel: () => 'test-embedding-model',
       getWorkingDir: () => 'test-working-dir',

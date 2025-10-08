@@ -62,7 +62,9 @@ const authCommand: SlashCommand = {
       return {
         type: 'message',
         messageType: 'info',
-        content: `MCP servers with OAuth authentication:\n${oauthServers.map((s) => `  - ${s}`).join('\n')}\n\nUse /mcp auth <server-name> to authenticate.`,
+        content: `MCP servers with OAuth authentication:\n${oauthServers
+          .map((s) => `  - ${s}`)
+          .join('\n')}\n\nUse /mcp auth <server-name> to authenticate.`,
       };
     }
 
@@ -148,7 +150,9 @@ const authCommand: SlashCommand = {
       return {
         type: 'message',
         messageType: 'error',
-        content: `Failed to authenticate with MCP server '${serverName}': ${getErrorMessage(error)}`,
+        content: `Failed to authenticate with MCP server '${serverName}': ${getErrorMessage(
+          error,
+        )}`,
       };
     } finally {
       appEvents.removeListener(AppEvent.OauthDisplayMessage, displayListener);

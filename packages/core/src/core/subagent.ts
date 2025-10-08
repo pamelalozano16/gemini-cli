@@ -420,7 +420,9 @@ export class SubAgentScope {
           break;
         }
 
-        const promptId = `${this.runtimeContext.getSessionId()}#${this.subagentId}#${turnCounter++}`;
+        const promptId = `${this.runtimeContext.getSessionId()}#${
+          this.subagentId
+        }#${turnCounter++}`;
         const messageParams = {
           message: currentMessages[0]?.parts || [],
           config: {
@@ -589,7 +591,9 @@ export class SubAgentScope {
 
       if (toolResponse.error) {
         console.error(
-          `Error executing tool ${functionCall.name}: ${toolResponse.resultDisplay || toolResponse.error.message}`,
+          `Error executing tool ${functionCall.name}: ${
+            toolResponse.resultDisplay || toolResponse.error.message
+          }`,
         );
       }
 

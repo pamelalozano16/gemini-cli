@@ -16,8 +16,9 @@ import { usePrivacySettings } from './usePrivacySettings.js';
 
 // Mock the dependencies
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const actual = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
   return {
     ...actual,
     getCodeAssistServer: vi.fn(),
@@ -50,7 +51,7 @@ describe('usePrivacySettings', () => {
       loadCodeAssist: () =>
         ({
           currentTier: { id: UserTierId.STANDARD },
-        }) as unknown as LoadCodeAssistResponse,
+        } as unknown as LoadCodeAssistResponse),
     } as unknown as CodeAssistServer);
 
     const { result } = renderHook(() => usePrivacySettings(mockConfig));
@@ -69,7 +70,7 @@ describe('usePrivacySettings', () => {
       loadCodeAssist: () =>
         ({
           currentTier: { id: UserTierId.FREE },
-        }) as unknown as LoadCodeAssistResponse,
+        } as unknown as LoadCodeAssistResponse),
     } as unknown as CodeAssistServer);
 
     const { result } = renderHook(() => usePrivacySettings(mockConfig));
@@ -95,7 +96,7 @@ describe('usePrivacySettings', () => {
       loadCodeAssist: () =>
         ({
           currentTier: { id: UserTierId.FREE },
-        }) as unknown as LoadCodeAssistResponse,
+        } as unknown as LoadCodeAssistResponse),
     } as unknown as CodeAssistServer;
     vi.mocked(getCodeAssistServer).mockReturnValue(mockCodeAssistServer);
 

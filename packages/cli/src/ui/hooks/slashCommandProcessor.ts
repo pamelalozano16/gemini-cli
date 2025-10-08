@@ -489,7 +489,9 @@ export const useSlashCommandProcessor = (
 
             return { type: 'handled' };
           } else if (commandToExecute.subCommands) {
-            const helpText = `Command '/${commandToExecute.name}' requires a subcommand. Available:\n${commandToExecute.subCommands
+            const helpText = `Command '/${
+              commandToExecute.name
+            }' requires a subcommand. Available:\n${commandToExecute.subCommands
               .map((sc) => `  - ${sc.name}: ${sc.description || ''}`)
               .join('\n')}`;
             addMessage({

@@ -70,10 +70,7 @@ class TestApprovalInvocation extends BaseToolInvocation<
   { id: string },
   ToolResult
 > {
-  constructor(
-    private config: Config,
-    params: { id: string },
-  ) {
+  constructor(private config: Config, params: { id: string }) {
     super(params);
   }
 

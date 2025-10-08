@@ -110,7 +110,7 @@ describe('SmartEditTool', () => {
       setUserMemory: vi.fn(),
       getGeminiMdFileCount: () => 0,
       setGeminiMdFileCount: vi.fn(),
-      getToolRegistry: () => ({}) as any,
+      getToolRegistry: () => ({} as any),
     } as unknown as Config;
 
     (mockConfig.getApprovalMode as Mock).mockClear();

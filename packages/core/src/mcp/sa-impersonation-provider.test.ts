@@ -105,7 +105,9 @@ describe('ServiceAccountImpersonationProvider', () => {
 
     // jwt payload with exp set to 1 hour from now
     const payload = { exp: Math.floor(Date.now() / 1000) + 3600 };
-    const jwt = `header.${Buffer.from(JSON.stringify(payload)).toString('base64')}.signature`;
+    const jwt = `header.${Buffer.from(JSON.stringify(payload)).toString(
+      'base64',
+    )}.signature`;
     mockRequest.mockResolvedValue({ data: { token: jwt } });
 
     const firstTokens = await provider.tokens();
@@ -129,7 +131,9 @@ describe('ServiceAccountImpersonationProvider', () => {
 
     // Get and cache a token that expires in 1 second
     const expiredPayload = { exp: Math.floor(Date.now() / 1000) + 1 };
-    const expiredJwt = `header.${Buffer.from(JSON.stringify(expiredPayload)).toString('base64')}.signature`;
+    const expiredJwt = `header.${Buffer.from(
+      JSON.stringify(expiredPayload),
+    ).toString('base64')}.signature`;
 
     mockRequest.mockResolvedValue({ data: { token: expiredJwt } });
     const firstTokens = await provider.tokens();
@@ -138,7 +142,9 @@ describe('ServiceAccountImpersonationProvider', () => {
 
     // Prepare the mock for the *next* call
     const newPayload = { exp: Math.floor(Date.now() / 1000) + 3600 };
-    const newJwt = `header.${Buffer.from(JSON.stringify(newPayload)).toString('base64')}.signature`;
+    const newJwt = `header.${Buffer.from(JSON.stringify(newPayload)).toString(
+      'base64',
+    )}.signature`;
     mockRequest.mockResolvedValue({ data: { token: newJwt } });
 
     vi.advanceTimersByTime(1001);

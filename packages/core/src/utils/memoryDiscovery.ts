@@ -65,7 +65,9 @@ async function findProjectRoot(startDir: string): Promise<string | null> {
           );
         } else {
           logger.warn(
-            `Non-standard error checking for .git directory at ${gitPath}: ${String(error)}`,
+            `Non-standard error checking for .git directory at ${gitPath}: ${String(
+              error,
+            )}`,
           );
         }
       }
@@ -389,7 +391,10 @@ export async function loadServerHierarchicalMemory(
     );
   if (debugMode && combinedInstructions.length > 0)
     logger.debug(
-      `Combined instructions (snippet): ${combinedInstructions.substring(0, 500)}...`,
+      `Combined instructions (snippet): ${combinedInstructions.substring(
+        0,
+        500,
+      )}...`,
     );
   return {
     memoryContent: combinedInstructions,

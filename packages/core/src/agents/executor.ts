@@ -168,7 +168,9 @@ export class AgentExecutor<TOutput extends z.ZodTypeAny> {
         }
 
         // Call model
-        const promptId = `${this.runtimeContext.getSessionId()}#${this.agentId}#${turnCounter++}`;
+        const promptId = `${this.runtimeContext.getSessionId()}#${
+          this.agentId
+        }#${turnCounter++}`;
         const { functionCalls } = await this.callModel(
           chat,
           currentMessage,
@@ -405,7 +407,9 @@ export class AgentExecutor<TOutput extends z.ZodTypeAny> {
 
             if (!validationResult.success) {
               taskCompleted = false; // Validation failed, revoke completion
-              const error = `Output validation failed: ${JSON.stringify(validationResult.error.flatten())}`;
+              const error = `Output validation failed: ${JSON.stringify(
+                validationResult.error.flatten(),
+              )}`;
               syncResponseParts.push({
                 functionResponse: {
                   name: TASK_COMPLETE_TOOL_NAME,

@@ -109,7 +109,9 @@ async function main() {
   }
 
   console.log(
-    `Commenting on original PR ${originalPr} with ${success ? 'success' : 'failure'} status`,
+    `Commenting on original PR ${originalPr} with ${
+      success ? 'success' : 'failure'
+    } status`,
   );
 
   if (testMode) {
@@ -159,7 +161,9 @@ Another patch release completed while this one was in progress, causing a versio
 **📊 Current State:**${
       currentReleaseVersion
         ? `
-- **Latest ${channel} version**: \`${currentPreviousTag?.replace(/^v/, '') || 'unknown'}\`
+- **Latest ${channel} version**: \`${
+            currentPreviousTag?.replace(/^v/, '') || 'unknown'
+          }\`
 - **Next patch should be**: \`${currentReleaseVersion}\`
 - **New release tag**: \`${currentReleaseTag || 'unknown'}\``
         : `
@@ -175,7 +179,9 @@ Another patch release completed while this one was in progress, causing a versio
 Multiple patch releases can't run simultaneously. When they do, the second one is automatically cancelled to maintain version consistency.
 
 **🔗 Details:**
-- [View cancelled workflow run](https://github.com/${repo.owner}/${repo.repo}/actions/runs/${runId})`;
+- [View cancelled workflow run](https://github.com/${repo.owner}/${
+      repo.repo
+    }/actions/runs/${runId})`;
   } else {
     commentBody = `❌ **Patch Release Failed!**
 
@@ -190,8 +196,12 @@ Multiple patch releases can't run simultaneously. When they do, the second one i
 3. You may need to retry the patch once the issue is resolved
 
 **🔗 Troubleshooting:**
-- [View workflow run](https://github.com/${repo.owner}/${repo.repo}/actions/runs/${runId})
-- [View workflow logs](https://github.com/${repo.owner}/${repo.repo}/actions/runs/${runId})`;
+- [View workflow run](https://github.com/${repo.owner}/${
+      repo.repo
+    }/actions/runs/${runId})
+- [View workflow logs](https://github.com/${repo.owner}/${
+      repo.repo
+    }/actions/runs/${runId})`;
   }
 
   if (testMode) {

@@ -23,10 +23,7 @@ import { extractInjections, type Injection } from './injectionParser.js';
 import { themeManager } from '../../ui/themes/theme-manager.js';
 
 export class ConfirmationRequiredError extends Error {
-  constructor(
-    message: string,
-    public commandsToConfirm: string[],
-  ) {
+  constructor(message: string, public commandsToConfirm: string[]) {
     super(message);
     this.name = 'ConfirmationRequiredError';
   }
@@ -128,7 +125,11 @@ export class ShellProcessor implements IPromptProcessor {
       if (!allAllowed) {
         if (isHardDenial) {
           throw new Error(
-            `${this.commandName} cannot be run. Blocked command: "${command}". Reason: ${blockReason || 'Blocked by configuration.'}`,
+            `${
+              this.commandName
+            } cannot be run. Blocked command: "${command}". Reason: ${
+              blockReason || 'Blocked by configuration.'
+            }`,
           );
         }
 

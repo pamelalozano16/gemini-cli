@@ -655,9 +655,9 @@ export function SettingsDialog({
                     ? defaultValue
                     : false
                   : typeof defaultValue === 'number' ||
-                      typeof defaultValue === 'string'
-                    ? defaultValue
-                    : undefined;
+                    typeof defaultValue === 'string'
+                  ? defaultValue
+                  : undefined;
               const immediateSettingsObject =
                 toSaveValue !== undefined
                   ? setPendingSettingValueAny(
@@ -860,8 +860,8 @@ export function SettingsDialog({
                     isActive
                       ? theme.status.success
                       : shouldBeGreyedOut
-                        ? theme.text.secondary
-                        : theme.text.primary
+                      ? theme.text.secondary
+                      : theme.text.primary
                   }
                 >
                   {displayValue}

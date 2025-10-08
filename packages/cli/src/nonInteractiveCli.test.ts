@@ -27,8 +27,9 @@ import type { LoadedSettings } from './config/settings.js';
 // Mock core modules
 vi.mock('./ui/hooks/atCommandProcessor.js');
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const original = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
 
   class MockChatRecordingService {
     initialize = vi.fn();

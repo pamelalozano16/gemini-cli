@@ -128,8 +128,9 @@ class RecursiveFileSearch implements FileSearch {
     pattern = unescapePath(pattern) || '*';
 
     let filteredCandidates;
-    const { files: candidates, isExactMatch } =
-      await this.resultCache!.get(pattern);
+    const { files: candidates, isExactMatch } = await this.resultCache!.get(
+      pattern,
+    );
 
     if (isExactMatch) {
       // Use the cached result.

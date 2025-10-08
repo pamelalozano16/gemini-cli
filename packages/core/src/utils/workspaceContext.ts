@@ -73,7 +73,9 @@ export class WorkspaceContext {
       this.notifyDirectoriesChanged();
     } catch (err) {
       console.warn(
-        `[WARN] Skipping unreadable directory: ${directory} (${err instanceof Error ? err.message : String(err)})`,
+        `[WARN] Skipping unreadable directory: ${directory} (${
+          err instanceof Error ? err.message : String(err)
+        })`,
       );
     }
   }

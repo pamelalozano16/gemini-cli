@@ -280,7 +280,9 @@ export class Turn {
           if (this.pendingCitations.size > 0) {
             yield {
               type: GeminiEventType.Citation,
-              value: `Citations:\n${[...this.pendingCitations].sort().join('\n')}`,
+              value: `Citations:\n${[...this.pendingCitations]
+                .sort()
+                .join('\n')}`,
             };
             this.pendingCitations.clear();
           }

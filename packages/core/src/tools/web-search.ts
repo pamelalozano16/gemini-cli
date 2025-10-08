@@ -60,10 +60,7 @@ class WebSearchToolInvocation extends BaseToolInvocation<
   WebSearchToolParams,
   WebSearchToolResult
 > {
-  constructor(
-    private readonly config: Config,
-    params: WebSearchToolParams,
-  ) {
+  constructor(private readonly config: Config, params: WebSearchToolParams) {
     super(params);
   }
 

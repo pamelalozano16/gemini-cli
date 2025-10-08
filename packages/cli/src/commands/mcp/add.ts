@@ -52,17 +52,14 @@ async function addMcpServer(
 
   let newServer: Partial<MCPServerConfig> = {};
 
-  const headers = header?.reduce(
-    (acc, curr) => {
-      const [key, ...valueParts] = curr.split(':');
-      const value = valueParts.join(':').trim();
-      if (key.trim() && value) {
-        acc[key.trim()] = value;
-      }
-      return acc;
-    },
-    {} as Record<string, string>,
-  );
+  const headers = header?.reduce((acc, curr) => {
+    const [key, ...valueParts] = curr.split(':');
+    const value = valueParts.join(':').trim();
+    if (key.trim() && value) {
+      acc[key.trim()] = value;
+    }
+    return acc;
+  }, {} as Record<string, string>);
 
   switch (transport) {
     case 'sse':
@@ -92,16 +89,13 @@ async function addMcpServer(
       newServer = {
         command: commandOrUrl,
         args: args?.map(String),
-        env: env?.reduce(
-          (acc, curr) => {
-            const [key, value] = curr.split('=');
-            if (key && value) {
-              acc[key] = value;
-            }
-            return acc;
-          },
-          {} as Record<string, string>,
-        ),
+        env: env?.reduce((acc, curr) => {
+          const [key, value] = curr.split('=');
+          if (key && value) {
+            acc[key] = value;
+          }
+          return acc;
+        }, {} as Record<string, string>),
         timeout,
         trust,
         description,

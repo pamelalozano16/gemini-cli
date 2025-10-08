@@ -159,7 +159,10 @@ describe('loadServerHierarchicalMemory', () => {
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, defaultContextFile)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        defaultContextFile,
+      )} ---
 default context content
 --- End of Context from: ${path.relative(cwd, defaultContextFile)} ---`,
       fileCount: 1,
@@ -186,7 +189,10 @@ default context content
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, customContextFile)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        customContextFile,
+      )} ---
 custom context content
 --- End of Context from: ${path.relative(cwd, customContextFile)} ---`,
       fileCount: 1,
@@ -217,7 +223,10 @@ custom context content
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, projectContextFile)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        projectContextFile,
+      )} ---
 project context content
 --- End of Context from: ${path.relative(cwd, projectContextFile)} ---
 
@@ -284,7 +293,10 @@ Subdir custom memory
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, projectRootGeminiFile)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        projectRootGeminiFile,
+      )} ---
 Project root memory
 --- End of Context from: ${path.relative(cwd, projectRootGeminiFile)} ---
 
@@ -360,7 +372,10 @@ Subdir memory
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, defaultContextFile)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        defaultContextFile,
+      )} ---
 default context content
 --- End of Context from: ${path.relative(cwd, defaultContextFile)} ---
 
@@ -419,7 +434,10 @@ Subdir memory
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, regularSubDirGeminiFile)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        regularSubDirGeminiFile,
+      )} ---
 My code memory
 --- End of Context from: ${path.relative(cwd, regularSubDirGeminiFile)} ---`,
       fileCount: 1,
@@ -493,7 +511,10 @@ My code memory
     );
 
     expect(result).toEqual({
-      memoryContent: `--- Context from: ${path.relative(cwd, extensionFilePath)} ---
+      memoryContent: `--- Context from: ${path.relative(
+        cwd,
+        extensionFilePath,
+      )} ---
 Extension memory content
 --- End of Context from: ${path.relative(cwd, extensionFilePath)} ---`,
       fileCount: 1,

@@ -111,7 +111,9 @@ export async function FixLLMEditWithInstruction(
 ): Promise<SearchReplaceEdit> {
   let promptId = promptIdContext.getStore();
   if (!promptId) {
-    promptId = `llm-fixer-fallback-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    promptId = `llm-fixer-fallback-${Date.now()}-${Math.random()
+      .toString(16)
+      .slice(2)}`;
     console.warn(
       `Could not find promptId in context. This is unexpected. Using a fallback ID: ${promptId}`,
     );

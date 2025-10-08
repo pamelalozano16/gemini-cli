@@ -95,7 +95,7 @@ const mockConfigInternal = {
     ({
       registerTool: vi.fn(),
       discoverTools: vi.fn(),
-    }) as unknown as ToolRegistry,
+    } as unknown as ToolRegistry),
 };
 const mockConfig = mockConfigInternal as unknown as Config;
 

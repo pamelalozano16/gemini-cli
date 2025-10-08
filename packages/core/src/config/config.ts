@@ -1082,7 +1082,9 @@ export class Config {
           : args;
         if (this.debugMode && messageBusEnabled) {
           console.log(
-            `[DEBUG] Registering ${className} with messageBus: ${messageBusEnabled ? 'YES' : 'NO'}`,
+            `[DEBUG] Registering ${className} with messageBus: ${
+              messageBusEnabled ? 'YES' : 'NO'
+            }`,
           );
         }
         registry.registerTool(new ToolClass(...toolArgs));

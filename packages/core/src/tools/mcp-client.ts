@@ -372,7 +372,9 @@ async function handleAutomaticOAuth(
     return true;
   } catch (error) {
     console.error(
-      `Failed to handle automatic OAuth for server '${mcpServerName}': ${getErrorMessage(error)}`,
+      `Failed to handle automatic OAuth for server '${mcpServerName}': ${getErrorMessage(
+        error,
+      )}`,
     );
     return false;
   }
@@ -422,7 +424,9 @@ async function createTransportWithOAuth(
     return null;
   } catch (error) {
     console.error(
-      `Failed to create OAuth transport for server '${mcpServerName}': ${getErrorMessage(error)}`,
+      `Failed to create OAuth transport for server '${mcpServerName}': ${getErrorMessage(
+        error,
+      )}`,
     );
     return null;
   }
@@ -1062,8 +1066,9 @@ export async function connectToMcpServer(
 
               // Retry connection with OAuth token
               const tokenStorage = new MCPOAuthTokenStorage();
-              const credentials =
-                await tokenStorage.getCredentials(mcpServerName);
+              const credentials = await tokenStorage.getCredentials(
+                mcpServerName,
+              );
               if (credentials) {
                 const authProvider = new MCPOAuthProvider(tokenStorage);
                 const accessToken = await authProvider.getValidToken(

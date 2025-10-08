@@ -263,9 +263,7 @@ function transformImageAudioBlock(
 ): Part[] {
   return [
     {
-      text: `[Tool '${toolName}' provided the following ${
-        block.type
-      } data with mime-type: ${block.mimeType}]`,
+      text: `[Tool '${toolName}' provided the following ${block.type} data with mime-type: ${block.mimeType}]`,
     },
     {
       inlineData: {

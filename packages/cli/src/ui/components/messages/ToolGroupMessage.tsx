@@ -54,8 +54,8 @@ export const ToolGroupMessage: React.FC<ToolGroupMessageProps> = ({
     isShellCommand || isEmbeddedShellFocused
       ? theme.ui.symbol
       : hasPending
-        ? theme.status.warning
-        : theme.border.default;
+      ? theme.status.warning
+      : theme.border.default;
 
   const staticHeight = /* border */ 2 + /* marginBottom */ 1;
   // This is a bit of a magic number, but it accounts for the border and
@@ -117,8 +117,8 @@ export const ToolGroupMessage: React.FC<ToolGroupMessageProps> = ({
                   isConfirming
                     ? 'high'
                     : toolAwaitingApproval
-                      ? 'low'
-                      : 'medium'
+                    ? 'low'
+                    : 'medium'
                 }
                 activeShellPtyId={activeShellPtyId}
                 embeddedShellFocused={embeddedShellFocused}

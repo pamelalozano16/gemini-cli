@@ -365,7 +365,9 @@ export const AppContainer = (props: AppContainerProps) => {
           setAuthState(AuthState.Authenticated);
         } catch (e) {
           onAuthError(
-            `Failed to authenticate: ${e instanceof Error ? e.message : String(e)}`,
+            `Failed to authenticate: ${
+              e instanceof Error ? e.message : String(e)
+            }`,
           );
           return;
         }

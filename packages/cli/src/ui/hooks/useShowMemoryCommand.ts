@@ -39,7 +39,10 @@ export function createShowMemoryAction(
 
     if (debugMode) {
       console.log(
-        `[DEBUG] Showing memory. Content from config.getUserMemory() (first 200 chars): ${currentMemory.substring(0, 200)}...`,
+        `[DEBUG] Showing memory. Content from config.getUserMemory() (first 200 chars): ${currentMemory.substring(
+          0,
+          200,
+        )}...`,
       );
       console.log(`[DEBUG] Number of context files loaded: ${fileCount}`);
     }

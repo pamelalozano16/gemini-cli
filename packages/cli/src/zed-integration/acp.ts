@@ -290,11 +290,7 @@ class Connection {
 export class RequestError extends Error {
   data?: { details?: string };
 
-  constructor(
-    public code: number,
-    message: string,
-    details?: string,
-  ) {
+  constructor(public code: number, message: string, details?: string) {
     super(message);
     this.name = 'RequestError';
     if (details) {

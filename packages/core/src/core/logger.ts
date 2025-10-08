@@ -67,10 +67,7 @@ export class Logger {
   private initialized = false;
   private logs: LogEntry[] = []; // In-memory cache, ideally reflects the last known state of the file
 
-  constructor(
-    sessionId: string,
-    private readonly storage: Storage,
-  ) {
+  constructor(sessionId: string, private readonly storage: Storage) {
     this.sessionId = sessionId;
   }
 

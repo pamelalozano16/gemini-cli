@@ -19,8 +19,9 @@ import {
 import type { LoadServerHierarchicalMemoryResponse } from '@google/gemini-cli-core/index.js';
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const original = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
   return {
     ...original,
     getErrorMessage: vi.fn((error: unknown) => {
@@ -167,7 +168,7 @@ describe('memoryCommand', () => {
         setGeminiMdFilePaths: mockSetGeminiMdFilePaths,
         getWorkingDir: () => '/test/dir',
         getDebugMode: () => false,
-        getFileService: () => ({}) as FileDiscoveryService,
+        getFileService: () => ({} as FileDiscoveryService),
         getExtensionContextFilePaths: () => [],
         shouldLoadMemoryFromIncludeDirectories: () => false,
         getWorkspaceContext: () => ({
@@ -345,7 +346,9 @@ describe('memoryCommand', () => {
       expect(mockContext.ui.addItem).toHaveBeenCalledWith(
         {
           type: MessageType.INFO,
-          text: `There are 2 GEMINI.md file(s) in use:\n\n${filePaths.join('\n')}`,
+          text: `There are 2 GEMINI.md file(s) in use:\n\n${filePaths.join(
+            '\n',
+          )}`,
         },
         expect.any(Number),
       );

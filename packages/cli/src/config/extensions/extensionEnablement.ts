@@ -70,7 +70,9 @@ export class Override {
   }
 
   output(): string {
-    return `${this.isDisable ? '!' : ''}${this.baseRule}${this.includeSubdirs ? '*' : ''}`;
+    return `${this.isDisable ? '!' : ''}${this.baseRule}${
+      this.includeSubdirs ? '*' : ''
+    }`;
   }
 
   matchesPath(path: string) {

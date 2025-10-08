@@ -207,7 +207,9 @@ export class KeychainTokenStorage extends BaseTokenStorage {
 
     if (errors.length > 0) {
       throw new Error(
-        `Failed to clear some credentials: ${errors.map((e) => e.message).join(', ')}`,
+        `Failed to clear some credentials: ${errors
+          .map((e) => e.message)
+          .join(', ')}`,
       );
     }
   }
@@ -226,7 +228,9 @@ export class KeychainTokenStorage extends BaseTokenStorage {
         return false;
       }
 
-      const testAccount = `${KEYCHAIN_TEST_PREFIX}${crypto.randomBytes(8).toString('hex')}`;
+      const testAccount = `${KEYCHAIN_TEST_PREFIX}${crypto
+        .randomBytes(8)
+        .toString('hex')}`;
       const testPassword = 'test';
 
       await keytar.setPassword(this.serviceName, testAccount, testPassword);

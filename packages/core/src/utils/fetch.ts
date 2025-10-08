@@ -18,10 +18,7 @@ const PRIVATE_IP_RANGES = [
 ];
 
 export class FetchError extends Error {
-  constructor(
-    message: string,
-    public code?: string,
-  ) {
+  constructor(message: string, public code?: string) {
     super(message);
     this.name = 'FetchError';
   }

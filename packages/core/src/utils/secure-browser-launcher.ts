@@ -136,7 +136,9 @@ export async function openBrowserSecurely(url: string): Promise<void> {
 
     // Re-throw the error if all attempts failed
     throw new Error(
-      `Failed to open browser: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      `Failed to open browser: ${
+        error instanceof Error ? error.message : 'Unknown error'
+      }`,
     );
   }
 }

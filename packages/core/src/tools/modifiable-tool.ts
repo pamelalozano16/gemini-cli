@@ -150,8 +150,9 @@ export async function modifyWithEditor<ToolParams>(
   onEditorClose: () => void,
 ): Promise<ModifyResult<ToolParams>> {
   const currentContent = await modifyContext.getCurrentContent(originalParams);
-  const proposedContent =
-    await modifyContext.getProposedContent(originalParams);
+  const proposedContent = await modifyContext.getProposedContent(
+    originalParams,
+  );
 
   const { oldPath, newPath } = createTempFilesForModify(
     currentContent,

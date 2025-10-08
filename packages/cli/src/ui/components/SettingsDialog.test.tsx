@@ -100,8 +100,9 @@ const createMockSettings = (
   );
 
 vi.mock('../../config/settingsSchema.js', async (importOriginal) => {
-  const original =
-    await importOriginal<typeof import('../../config/settingsSchema.js')>();
+  const original = await importOriginal<
+    typeof import('../../config/settingsSchema.js')
+  >();
   return {
     ...original,
     getSettingsSchema: vi.fn(original.getSettingsSchema),

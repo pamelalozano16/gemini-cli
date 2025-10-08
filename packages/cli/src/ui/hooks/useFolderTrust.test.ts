@@ -16,8 +16,9 @@ import * as trustedFolders from '../../config/trustedFolders.js';
 const mockedCwd = vi.hoisted(() => vi.fn());
 
 vi.mock('node:process', async () => {
-  const actual =
-    await vi.importActual<typeof import('node:process')>('node:process');
+  const actual = await vi.importActual<typeof import('node:process')>(
+    'node:process',
+  );
   return {
     ...actual,
     cwd: mockedCwd,

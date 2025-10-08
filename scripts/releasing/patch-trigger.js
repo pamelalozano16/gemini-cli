@@ -195,7 +195,9 @@ async function main() {
     console.log('\n📋 Parsed Results:');
     console.log(`  - Branch: ${headRef}`);
     console.log(
-      `  - Channel: ${channel} → npm tag: ${channel === 'stable' ? 'latest' : 'preview'}`,
+      `  - Channel: ${channel} → npm tag: ${
+        channel === 'stable' ? 'latest' : 'preview'
+      }`,
     );
     console.log(`  - Version: ${version}`);
     console.log(`  - Release ref: ${releaseRef}`);

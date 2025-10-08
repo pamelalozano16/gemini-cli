@@ -170,8 +170,9 @@ export class BaseLlmClient {
       contents: texts,
     };
 
-    const embedContentResponse =
-      await this.contentGenerator.embedContent(embedModelParams);
+    const embedContentResponse = await this.contentGenerator.embedContent(
+      embedModelParams,
+    );
     if (
       !embedContentResponse.embeddings ||
       embedContentResponse.embeddings.length === 0

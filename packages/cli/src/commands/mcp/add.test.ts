@@ -334,7 +334,9 @@ describe('mcp add command', () => {
 
     it('should update the existing server in the user scope', async () => {
       await parser.parseAsync(
-        `add --scope user ${serverName} ${updatedCommand} ${updatedArgs.join(' ')}`,
+        `add --scope user ${serverName} ${updatedCommand} ${updatedArgs.join(
+          ' ',
+        )}`,
       );
       expect(mockSetValue).toHaveBeenCalledWith(
         SettingScope.User,

@@ -101,8 +101,9 @@ vi.mock('../telemetry/index.js', async (importOriginal) => {
 });
 
 vi.mock('../telemetry/loggers.js', async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import('../telemetry/loggers.js')>();
+  const actual = await importOriginal<
+    typeof import('../telemetry/loggers.js')
+  >();
   return {
     ...actual,
     logRipgrepFallback: vi.fn(),
@@ -255,7 +256,7 @@ describe('Server Config (config.ts)', () => {
 
       vi.mocked(createContentGeneratorConfig).mockImplementation(
         (_: Config, authType: AuthType | undefined) =>
-          ({ authType }) as unknown as ContentGeneratorConfig,
+          ({ authType } as unknown as ContentGeneratorConfig),
       );
 
       await config.refreshAuth(AuthType.USE_GEMINI);
@@ -272,7 +273,7 @@ describe('Server Config (config.ts)', () => {
 
       vi.mocked(createContentGeneratorConfig).mockImplementation(
         (_: Config, authType: AuthType | undefined) =>
-          ({ authType }) as unknown as ContentGeneratorConfig,
+          ({ authType } as unknown as ContentGeneratorConfig),
       );
 
       await config.refreshAuth(AuthType.USE_VERTEX_AI);

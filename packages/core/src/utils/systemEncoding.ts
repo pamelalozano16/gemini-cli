@@ -67,8 +67,9 @@ export function getSystemEncoding(): string | null {
       );
     } catch (error) {
       console.warn(
-        `Failed to get Windows code page using 'chcp' command: ${error instanceof Error ? error.message : String(error)}. ` +
-          `Will attempt to detect encoding from command output instead.`,
+        `Failed to get Windows code page using 'chcp' command: ${
+          error instanceof Error ? error.message : String(error)
+        }. ` + `Will attempt to detect encoding from command output instead.`,
       );
     }
     return null;

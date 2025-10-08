@@ -37,7 +37,7 @@ import {
 import { MockTool } from '@google/gemini-cli-core';
 
 const mockToolConfirmationFn = async () =>
-  ({}) as unknown as ToolCallConfirmationDetails;
+  ({} as unknown as ToolCallConfirmationDetails);
 
 const streamToSSEEvents = (
   stream: string,

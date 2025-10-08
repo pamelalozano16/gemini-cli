@@ -116,7 +116,10 @@ async function main() {
   if (testMode && !process.env.LOG_CONTENT) {
     // Create mock log content for testing only if LOG_CONTENT is not provided
     if (exitCode === 0) {
-      logContent = `Creating hotfix branch hotfix/v0.5.3/${channel}/cherry-pick-${commit.substring(0, 7)} from release/v0.5.3`;
+      logContent = `Creating hotfix branch hotfix/v0.5.3/${channel}/cherry-pick-${commit.substring(
+        0,
+        7,
+      )} from release/v0.5.3`;
     } else {
       logContent = 'Error: Failed to create patch';
     }
@@ -213,12 +216,28 @@ A patch branch [\`${branch}\`](https://github.com/${repository}/tree/${branch}) 
 - **Channel**: \`${channel}\` → will publish to npm tag \`${npmTag}\`
 - **Commit**: \`${commit}\`
 - **Hotfix Branch**: [\`${branch}\`](https://github.com/${repository}/tree/${branch})
-- **Hotfix PR**: [#${mockPrNumber}](${mockPrUrl})${hasConflicts ? '\n- **⚠️ Status**: Cherry-pick conflicts detected - manual resolution required' : ''}
+- **Hotfix PR**: [#${mockPrNumber}](${mockPrUrl})${
+          hasConflicts
+            ? '\n- **⚠️ Status**: Cherry-pick conflicts detected - manual resolution required'
+            : ''
+        }
 
 **📝 Next Steps:**
-1. ${hasConflicts ? '⚠️ **Resolve conflicts** in the hotfix PR first' : 'Review and approve the hotfix PR'}: [#${mockPrNumber}](${mockPrUrl})${hasConflicts ? '\n2. **Test your changes** after resolving conflicts' : ''}
-${hasConflicts ? '3' : '2'}. Once merged, the patch release will automatically trigger
-${hasConflicts ? '4' : '3'}. You'll receive updates here when the release completes
+1. ${
+          hasConflicts
+            ? '⚠️ **Resolve conflicts** in the hotfix PR first'
+            : 'Review and approve the hotfix PR'
+        }: [#${mockPrNumber}](${mockPrUrl})${
+          hasConflicts
+            ? '\n2. **Test your changes** after resolving conflicts'
+            : ''
+        }
+${
+  hasConflicts ? '3' : '2'
+}. Once merged, the patch release will automatically trigger
+${
+  hasConflicts ? '4' : '3'
+}. You'll receive updates here when the release completes
 
 **🔗 Track Progress:**
 - [View hotfix PR #${mockPrNumber}](${mockPrUrl})`;
@@ -268,12 +287,28 @@ ${hasConflicts ? '4' : '3'}. You'll receive updates here when the release comple
 - **Channel**: \`${channel}\` → will publish to npm tag \`${npmTag}\`
 - **Commit**: \`${commit}\`
 - **Hotfix Branch**: [\`${branch}\`](https://github.com/${repository}/tree/${branch})
-- **Hotfix PR**: [#${pr.number}](${pr.url})${hasConflicts ? '\n- **⚠️ Status**: Cherry-pick conflicts detected - manual resolution required' : ''}
+- **Hotfix PR**: [#${pr.number}](${pr.url})${
+              hasConflicts
+                ? '\n- **⚠️ Status**: Cherry-pick conflicts detected - manual resolution required'
+                : ''
+            }
 
 **📝 Next Steps:**
-1. ${hasConflicts ? '⚠️ **Resolve conflicts** in the hotfix PR first' : 'Review and approve the hotfix PR'}: [#${pr.number}](${pr.url})${hasConflicts ? '\n2. **Test your changes** after resolving conflicts' : ''}
-${hasConflicts ? '3' : '2'}. Once merged, the patch release will automatically trigger
-${hasConflicts ? '4' : '3'}. You'll receive updates here when the release completes
+1. ${
+              hasConflicts
+                ? '⚠️ **Resolve conflicts** in the hotfix PR first'
+                : 'Review and approve the hotfix PR'
+            }: [#${pr.number}](${pr.url})${
+              hasConflicts
+                ? '\n2. **Test your changes** after resolving conflicts'
+                : ''
+            }
+${
+  hasConflicts ? '3' : '2'
+}. Once merged, the patch release will automatically trigger
+${
+  hasConflicts ? '4' : '3'
+}. You'll receive updates here when the release completes
 
 **🔗 Track Progress:**
 - [View hotfix PR #${pr.number}](${pr.url})`;

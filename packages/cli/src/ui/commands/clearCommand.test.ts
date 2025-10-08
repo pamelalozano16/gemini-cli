@@ -38,7 +38,7 @@ describe('clearCommand', () => {
           getGeminiClient: () =>
             ({
               resetChat: mockResetChat,
-            }) as unknown as GeminiClient,
+            } as unknown as GeminiClient),
         },
       },
     });

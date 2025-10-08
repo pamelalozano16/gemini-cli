@@ -335,7 +335,9 @@ export const useGeminiStream = (
             case 'schedule_tool': {
               const { toolName, toolArgs } = slashCommandResult;
               const toolCallRequest: ToolCallRequestInfo = {
-                callId: `${toolName}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                callId: `${toolName}-${Date.now()}-${Math.random()
+                  .toString(16)
+                  .slice(2)}`,
                 name: toolName,
                 args: toolArgs,
                 isClientInitiated: true,
@@ -489,13 +491,12 @@ export const useGeminiStream = (
       }
       if (pendingHistoryItemRef.current) {
         if (pendingHistoryItemRef.current.type === 'tool_group') {
-          const updatedTools = pendingHistoryItemRef.current.tools.map(
-            (tool) =>
-              tool.status === ToolCallStatus.Pending ||
-              tool.status === ToolCallStatus.Confirming ||
-              tool.status === ToolCallStatus.Executing
-                ? { ...tool, status: ToolCallStatus.Canceled }
-                : tool,
+          const updatedTools = pendingHistoryItemRef.current.tools.map((tool) =>
+            tool.status === ToolCallStatus.Pending ||
+            tool.status === ToolCallStatus.Confirming ||
+            tool.status === ToolCallStatus.Executing
+              ? { ...tool, status: ToolCallStatus.Canceled }
+              : tool,
           );
           const pendingItem: HistoryItemToolGroup = {
             ...pendingHistoryItemRef.current,
@@ -1068,7 +1069,9 @@ export const useGeminiStream = (
         } catch (error) {
           if (!isNodeError(error) || error.code !== 'EEXIST') {
             onDebugMessage(
-              `Failed to create checkpoint directory: ${getErrorMessage(error)}`,
+              `Failed to create checkpoint directory: ${getErrorMessage(
+                error,
+              )}`,
             );
             return;
           }
@@ -1098,7 +1101,9 @@ export const useGeminiStream = (
               );
             } catch (error) {
               onDebugMessage(
-                `Failed to create new snapshot: ${getErrorMessage(error)}. Attempting to use current commit.`,
+                `Failed to create new snapshot: ${getErrorMessage(
+                  error,
+                )}. Attempting to use current commit.`,
               );
             }
 

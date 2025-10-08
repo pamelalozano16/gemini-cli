@@ -348,7 +348,9 @@ export class MemoryTool
         error,
       );
       throw new Error(
-        `[MemoryTool] Failed to add memory entry: ${error instanceof Error ? error.message : String(error)}`,
+        `[MemoryTool] Failed to add memory entry: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
       );
     }
   }

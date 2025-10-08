@@ -730,8 +730,9 @@ export class CoreToolScheduler {
             continue;
           }
 
-          const confirmationDetails =
-            await invocation.shouldConfirmExecute(signal);
+          const confirmationDetails = await invocation.shouldConfirmExecute(
+            signal,
+          );
 
           if (!confirmationDetails) {
             this.setToolCallOutcome(

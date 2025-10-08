@@ -67,10 +67,7 @@ export interface FileEntry {
 }
 
 class LSToolInvocation extends BaseToolInvocation<LSToolParams, ToolResult> {
-  constructor(
-    private readonly config: Config,
-    params: LSToolParams,
-  ) {
+  constructor(private readonly config: Config, params: LSToolParams) {
     super(params);
   }
 
@@ -238,7 +235,9 @@ class LSToolInvocation extends BaseToolInvocation<LSToolParams, ToolResult> {
         returnDisplay: displayMessage,
       };
     } catch (error) {
-      const errorMsg = `Error listing directory: ${error instanceof Error ? error.message : String(error)}`;
+      const errorMsg = `Error listing directory: ${
+        error instanceof Error ? error.message : String(error)
+      }`;
       return this.errorResult(
         errorMsg,
         'Failed to list directory.',

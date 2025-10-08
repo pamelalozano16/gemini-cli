@@ -106,7 +106,7 @@ describe('oauth2', () => {
       );
 
       vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
-      (open as Mock).mockImplementation(async () => ({ on: vi.fn() }) as never);
+      (open as Mock).mockImplementation(async () => ({ on: vi.fn() } as never));
 
       // Mock the UserInfo API response
       (global.fetch as Mock).mockResolvedValue({
@@ -565,7 +565,7 @@ describe('oauth2', () => {
         );
 
         (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+          async () => ({ on: vi.fn() } as never),
         );
 
         const mockHttpServer = {
@@ -604,7 +604,7 @@ describe('oauth2', () => {
         );
 
         (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+          async () => ({ on: vi.fn() } as never),
         );
 
         let requestCallback!: http.RequestListener;
@@ -663,7 +663,7 @@ describe('oauth2', () => {
         );
 
         (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+          async () => ({ on: vi.fn() } as never),
         );
 
         let requestCallback!: http.RequestListener;
@@ -729,7 +729,7 @@ describe('oauth2', () => {
 
         vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
         (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+          async () => ({ on: vi.fn() } as never),
         );
 
         let requestCallback!: http.RequestListener;
@@ -800,7 +800,7 @@ describe('oauth2', () => {
 
         vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
         (open as Mock).mockImplementation(
-          async () => ({ on: vi.fn() }) as never,
+          async () => ({ on: vi.fn() } as never),
         );
 
         // Mock fetch to fail
@@ -1045,7 +1045,7 @@ describe('oauth2', () => {
       );
 
       vi.spyOn(crypto, 'randomBytes').mockReturnValue(mockState as never);
-      (open as Mock).mockImplementation(async () => ({ on: vi.fn() }) as never);
+      (open as Mock).mockImplementation(async () => ({ on: vi.fn() } as never));
 
       (global.fetch as Mock).mockResolvedValue({
         ok: true,

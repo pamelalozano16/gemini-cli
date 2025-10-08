@@ -72,7 +72,7 @@ const createMockResponseChunk = (
   ({
     candidates: [{ index: 0, content: { role: 'model', parts } }],
     ...(functionCalls && functionCalls.length > 0 ? { functionCalls } : {}),
-  }) as unknown as GenerateContentResponse;
+  } as unknown as GenerateContentResponse);
 
 /**
  * Helper to mock a single turn of model response in the stream.
@@ -165,7 +165,7 @@ describe('AgentExecutor', () => {
       () =>
         ({
           sendMessageStream: mockSendMessageStream,
-        }) as unknown as GeminiChat,
+        } as unknown as GeminiChat),
     );
 
     vi.useFakeTimers();

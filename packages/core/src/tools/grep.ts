@@ -56,10 +56,7 @@ class GrepToolInvocation extends BaseToolInvocation<
 > {
   private readonly fileExclusions: FileExclusions;
 
-  constructor(
-    private readonly config: Config,
-    params: GrepToolParams,
-  ) {
+  constructor(private readonly config: Config, params: GrepToolParams) {
     super(params);
     this.fileExclusions = config.getFileExclusions();
   }
@@ -83,7 +80,9 @@ class GrepToolInvocation extends BaseToolInvocation<
     if (!workspaceContext.isPathWithinWorkspace(targetPath)) {
       const directories = workspaceContext.getDirectories();
       throw new Error(
-        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(', ')}`,
+        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(
+          ', ',
+        )}`,
       );
     }
 
@@ -154,28 +153,33 @@ class GrepToolInvocation extends BaseToolInvocation<
       }
 
       if (allMatches.length === 0) {
-        const noMatchMsg = `No matches found for pattern "${this.params.pattern}" ${searchLocationDescription}${this.params.include ? ` (filter: "${this.params.include}")` : ''}.`;
+        const noMatchMsg = `No matches found for pattern "${
+          this.params.pattern
+        }" ${searchLocationDescription}${
+          this.params.include ? ` (filter: "${this.params.include}")` : ''
+        }.`;
         return { llmContent: noMatchMsg, returnDisplay: `No matches found` };
       }
 
       // Group matches by file
-      const matchesByFile = allMatches.reduce(
-        (acc, match) => {
-          const fileKey = match.filePath;
-          if (!acc[fileKey]) {
-            acc[fileKey] = [];
-          }
-          acc[fileKey].push(match);
-          acc[fileKey].sort((a, b) => a.lineNumber - b.lineNumber);
-          return acc;
-        },
-        {} as Record<string, GrepMatch[]>,
-      );
+      const matchesByFile = allMatches.reduce((acc, match) => {
+        const fileKey = match.filePath;
+        if (!acc[fileKey]) {
+          acc[fileKey] = [];
+        }
+        acc[fileKey].push(match);
+        acc[fileKey].sort((a, b) => a.lineNumber - b.lineNumber);
+        return acc;
+      }, {} as Record<string, GrepMatch[]>);
 
       const matchCount = allMatches.length;
       const matchTerm = matchCount === 1 ? 'match' : 'matches';
 
-      let llmContent = `Found ${matchCount} ${matchTerm} for pattern "${this.params.pattern}" ${searchLocationDescription}${this.params.include ? ` (filter: "${this.params.include}")` : ''}:
+      let llmContent = `Found ${matchCount} ${matchTerm} for pattern "${
+        this.params.pattern
+      }" ${searchLocationDescription}${
+        this.params.include ? ` (filter: "${this.params.include}")` : ''
+      }:
 ---
 `;
 
@@ -366,8 +370,7 @@ class GrepToolInvocation extends BaseToolInvocation<
               const stdoutData = Buffer.concat(stdoutChunks).toString('utf8');
               const stderrData = Buffer.concat(stderrChunks).toString('utf8');
               if (code === 0) resolve(stdoutData);
-              else if (code === 1)
-                resolve(''); // No matches
+              else if (code === 1) resolve(''); // No matches
               else
                 reject(
                   new Error(`git grep exited with code ${code}: ${stderrData}`),
@@ -448,8 +451,7 @@ class GrepToolInvocation extends BaseToolInvocation<
                 .trim();
               cleanup();
               if (code === 0) resolve(stdoutData);
-              else if (code === 1)
-                resolve(''); // No matches
+              else if (code === 1) resolve(''); // No matches
               else {
                 if (stderrData)
                   reject(
@@ -603,7 +605,9 @@ export class GrepTool extends BaseDeclarativeTool<GrepToolParams, ToolResult> {
     if (!workspaceContext.isPathWithinWorkspace(targetPath)) {
       const directories = workspaceContext.getDirectories();
       throw new Error(
-        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(', ')}`,
+        `Path validation failed: Attempted path "${relativePath}" resolves outside the allowed workspace directories: ${directories.join(
+          ', ',
+        )}`,
       );
     }
 
@@ -636,7 +640,9 @@ export class GrepTool extends BaseDeclarativeTool<GrepToolParams, ToolResult> {
     try {
       new RegExp(params.pattern);
     } catch (error) {
-      return `Invalid regular expression pattern provided: ${params.pattern}. Error: ${getErrorMessage(error)}`;
+      return `Invalid regular expression pattern provided: ${
+        params.pattern
+      }. Error: ${getErrorMessage(error)}`;
     }
 
     // Only validate path if one is provided

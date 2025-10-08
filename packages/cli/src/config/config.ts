@@ -678,7 +678,7 @@ export async function loadCliConfig(
   const screenReader =
     argv.screenReader !== undefined
       ? argv.screenReader
-      : (settings.ui?.accessibility?.screenReader ?? false);
+      : settings.ui?.accessibility?.screenReader ?? false;
   return new Config({
     sessionId,
     embeddingModel: DEFAULT_GEMINI_EMBEDDING_MODEL,

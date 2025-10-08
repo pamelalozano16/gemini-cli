@@ -132,7 +132,9 @@ const saveCommand: SlashCommand = {
       return {
         type: 'message',
         messageType: 'info',
-        content: `Conversation checkpoint saved with tag: ${decodeTagName(tag)}.`,
+        content: `Conversation checkpoint saved with tag: ${decodeTagName(
+          tag,
+        )}.`,
       };
     } else {
       return {
@@ -237,7 +239,9 @@ const deleteCommand: SlashCommand = {
       return {
         type: 'message',
         messageType: 'info',
-        content: `Conversation checkpoint '${decodeTagName(tag)}' has been deleted.`,
+        content: `Conversation checkpoint '${decodeTagName(
+          tag,
+        )}' has been deleted.`,
       };
     } else {
       return {
@@ -282,7 +286,9 @@ export function serializeHistoryToMarkdown(history: Content[]): string {
           })
           .join('') || '';
       const roleIcon = item.role === 'user' ? '🧑‍💻' : '✨';
-      return `${roleIcon} ## ${(item.role || 'model').toUpperCase()}\n\n${text}`;
+      return `${roleIcon} ## ${(
+        item.role || 'model'
+      ).toUpperCase()}\n\n${text}`;
     })
     .join('\n\n---\n\n');
 }

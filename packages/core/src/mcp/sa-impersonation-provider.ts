@@ -17,7 +17,9 @@ import type { OAuthClientProvider } from '@modelcontextprotocol/sdk/client/auth.
 const fiveMinBufferMs = 5 * 60 * 1000;
 
 function createIamApiUrl(targetSA: string): string {
-  return `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(targetSA)}:generateIdToken`;
+  return `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(
+    targetSA,
+  )}:generateIdToken`;
 }
 
 export class ServiceAccountImpersonationProvider

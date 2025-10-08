@@ -106,7 +106,9 @@ function getNodeMemoryArgs(isDebugMode: boolean): string[] {
   if (targetMaxOldSpaceSizeInMB > currentMaxOldSpaceSizeMb) {
     if (isDebugMode) {
       console.debug(
-        `Need to relaunch with more memory: ${targetMaxOldSpaceSizeInMB.toFixed(2)} MB`,
+        `Need to relaunch with more memory: ${targetMaxOldSpaceSizeInMB.toFixed(
+          2,
+        )} MB`,
       );
     }
     return [`--max-old-space-size=${targetMaxOldSpaceSizeInMB}`];
@@ -311,8 +313,9 @@ export async function main() {
           );
           if (promptIndex > -1 && finalArgs.length > promptIndex + 1) {
             // If there's a prompt argument, prepend stdin to it
-            finalArgs[promptIndex + 1] =
-              `${stdinData}\n\n${finalArgs[promptIndex + 1]}`;
+            finalArgs[promptIndex + 1] = `${stdinData}\n\n${
+              finalArgs[promptIndex + 1]
+            }`;
           } else {
             // If there's no prompt argument, add stdin as the prompt
             finalArgs.push('--prompt', stdinData);

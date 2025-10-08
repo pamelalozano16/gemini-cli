@@ -230,7 +230,10 @@ const renderDiffContent = (
 
   const key = filename
     ? `diff-box-${filename}`
-    : `diff-box-${crypto.createHash('sha1').update(JSON.stringify(parsedLines)).digest('hex')}`;
+    : `diff-box-${crypto
+        .createHash('sha1')
+        .update(JSON.stringify(parsedLines))
+        .digest('hex')}`;
 
   let lastLineNumber: number | null = null;
   const MAX_CONTEXT_LINES_WITHOUT_GAP = 5;
@@ -305,8 +308,8 @@ const renderDiffContent = (
                 line.type === 'add'
                   ? semanticTheme.background.diff.added
                   : line.type === 'del'
-                    ? semanticTheme.background.diff.removed
-                    : undefined
+                  ? semanticTheme.background.diff.removed
+                  : undefined
               }
             >
               {gutterNumStr.padStart(gutterWidth)}{' '}

@@ -20,8 +20,9 @@ import { Type } from '@google/genai';
 import { MessageType } from '../types.js';
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import('@google/gemini-cli-core')>();
+  const actual = await importOriginal<
+    typeof import('@google/gemini-cli-core')
+  >();
   const mockAuthenticate = vi.fn();
   return {
     ...actual,

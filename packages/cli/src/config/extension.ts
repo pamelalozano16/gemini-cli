@@ -581,7 +581,9 @@ function extensionConsentString(extensionConfig: ExtensionConfig): string {
       const isLocal = !!mcpServer.command;
       const source =
         mcpServer.httpUrl ??
-        `${mcpServer.command || ''}${mcpServer.args ? ' ' + mcpServer.args.join(' ') : ''}`;
+        `${mcpServer.command || ''}${
+          mcpServer.args ? ' ' + mcpServer.args.join(' ') : ''
+        }`;
       output.push(`  * ${key} (${isLocal ? 'local' : 'remote'}): ${source}`);
     }
   }
@@ -652,7 +654,9 @@ export function loadExtensionConfig(
     }) as unknown as ExtensionConfig;
     if (!config.name || !config.version) {
       throw new Error(
-        `Invalid configuration in ${configFilePath}: missing ${!config.name ? '"name"' : '"version"'}`,
+        `Invalid configuration in ${configFilePath}: missing ${
+          !config.name ? '"name"' : '"version"'
+        }`,
       );
     }
     validateName(config.name);

@@ -883,7 +883,7 @@ export const InputPrompt: React.FC<InputPromptProps> = ({
         borderStyle="round"
         borderColor={
           isShellFocused && !isEmbeddedShellFocused
-            ? (statusColor ?? theme.border.focused)
+            ? statusColor ?? theme.border.focused
             : theme.border.default
         }
         paddingX={1}
