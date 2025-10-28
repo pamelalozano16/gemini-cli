@@ -1,0 +1,67 @@
+@use 'java/com/google/search/boq/chrome/stylesweb/base';
+@use 'webutil/sass/legacy/gss-compat';
+@use 'webutil/sass/mss';
+
+@require 'google3/java/com/google/search/boq/chrome/stylesweb/base';
+@require 'google3/java/com/google/image/vfe/sharedweb/styles/styles';
+@require 'google3/java/com/google/image/vfe/sharedweb/styles/srp';
+
+:root {
+  --boq-visualfrontendui-components-toolbar-drop-down-overflow-menu-background-color: var(
+    --boq-visualfrontendsharedweb-styles-background-color-elevation-2
+  );
+}
+
+// Styles for the Toolbar component.
+.boqVisualfrontenduiComponentsToolbar {
+  @include mss.export-classes();
+
+  &ToolbarGradient {
+    height: 40px;
+    position: absolute;
+    pointer-events: none;
+    right: 0;
+    top: 1px;
+    width: 24px;
+    // to left does not flip automatically by RTLCSS
+    @stv-toggled (mss-rtl-lang) {
+      // Comment out invalid CSS value.
+      // It's either a typo or a non-compatible value.
+      /* background: linear-gradient(
+        to left,
+        gss-compat.make-translucent(
+          var(
+            --boq-visualfrontendsharedweb-styles-background-color-elevation-1
+          ),
+          0
+        ),
+        var(--boq-visualfrontendsharedweb-styles-background-color-elevation-1)
+      ); */
+    }
+    @stv-else {
+      /* rtl:ignore */
+      /* background: linear-gradient(
+        to right,
+        gss-compat.make-translucent(
+          var(
+            --boq-visualfrontendsharedweb-styles-background-color-elevation-1
+          ),
+          0
+        ),
+        var(--boq-visualfrontendsharedweb-styles-background-color-elevation-1)
+      ); */
+    }
+  }
+
+  &DropDownOverflowMenuColors,
+  &HighlightedSubTool,
+  &SelectedSubTool,
+  &SelectedTool,
+  &SubTool,
+  &SubToolText,
+  &ToolbarContainerWidth,
+  &ToolColorWrapper,
+  &OuterContainer .isHidden .NoInvert {
+    /* Classes used in mods. */
+  }
+}

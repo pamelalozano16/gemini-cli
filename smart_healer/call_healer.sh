@@ -1,0 +1,1 @@
+sudo python3 /Users/pamelalozano/Desktop/gemini-cli/smart_healer/smart_healer.py
